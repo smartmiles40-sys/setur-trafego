@@ -248,8 +248,16 @@ ${depos}
       <input type="text" id="nome" autocomplete="name">
       <div class="err" id="e-nome">Digite nome e sobrenome</div>
 
-      <label class="f" for="whats">WhatsApp com DDD</label>
-      <input type="tel" id="whats" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678">
+      <label class="f" for="whats" id="rot-whats">WhatsApp com DDD</label>
+      <!-- 02/12/2026: WhatsApp com país (DDI). Brasil é o padrão; fora do Brasil vai +DDI. -->
+      <div style="display:flex;gap:8px">
+        <div style="position:relative;flex:0 0 96px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;box-sizing:border-box">
+          <span id="pais-rot" style="white-space:nowrap">🇧🇷 +55</span><span aria-hidden="true" style="opacity:.6;font-size:10px">▼</span>
+          <select id="pais" aria-label="País do telefone" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"><option value="55">🇧🇷 Brasil (+55)</option><option value="351">🇵🇹 Portugal (+351)</option><option value="1">🇺🇸 EUA / Canadá (+1)</option><option value="34">🇪🇸 Espanha (+34)</option><option value="39">🇮🇹 Itália (+39)</option><option value="44">🇬🇧 Reino Unido (+44)</option><option value="353">🇮🇪 Irlanda (+353)</option><option value="33">🇫🇷 França (+33)</option><option value="49">🇩🇪 Alemanha (+49)</option><option value="41">🇨🇭 Suíça (+41)</option><option value="31">🇳🇱 Holanda (+31)</option><option value="32">🇧🇪 Bélgica (+32)</option><option value="61">🇦🇺 Austrália (+61)</option><option value="81">🇯🇵 Japão (+81)</option><option value="54">🇦🇷 Argentina (+54)</option><option value="598">🇺🇾 Uruguai (+598)</option><option value="595">🇵🇾 Paraguai (+595)</option><option value="56">🇨🇱 Chile (+56)</option><option value="52">🇲🇽 México (+52)</option><option value="outro">🌍 Outro país</option></select>
+        </div>
+        <input type="tel" id="ddi" inputmode="numeric" maxlength="5" placeholder="+DDI" aria-label="Código do país (DDI)" style="display:none;flex:0 0 76px;width:76px">
+        <input type="tel" id="whats" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678" style="flex:1;min-width:0">
+      </div>
       <div class="err" id="e-whats">Confira seu WhatsApp</div>
 
       <label class="f" for="email">E-mail <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>

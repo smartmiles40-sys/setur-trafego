@@ -230,7 +230,16 @@
       border: 1px solid rgba(248, 246, 247, 0.2);
       border-radius: 13px;
       font-size: 14px; font-weight: 600; color: rgba(248, 246, 247, 0.72);
+      position: relative; gap: 6px; white-space: nowrap;
     }
+    /* 02/12/2026: o prefixo virou seletor de país (DDI); o <select> fica
+       invisível por cima e a lista nativa abre com o nome do país. */
+    .ddi .prefixo select {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer; font-size: 16px;
+    }
+    .ddi #ddi-outro { flex: 0 0 76px; width: 76px; display: none; }
+    .ddi #whatsapp { flex: 1; min-width: 0; }
     .msg-erro { display: none; margin-top: 6px; font-size: 12px; color: #FF8A8A; }
     .msg-erro.on { display: block; }
 
@@ -321,9 +330,12 @@
           </div>
 
           <div class="campo">
-            <label for="whatsapp">WhatsApp com DDD</label>
+            <label for="whatsapp" id="rot-whatsapp">WhatsApp com DDD</label>
             <div class="ddi">
-              <span class="prefixo">🇧🇷 +55</span>
+              <span class="prefixo"><span id="pais-rot">🇧🇷 +55</span><span aria-hidden="true" style="opacity:.6;font-size:10px">▼</span>
+                <select id="pais" aria-label="País do telefone"><option value="55">🇧🇷 Brasil (+55)</option><option value="351">🇵🇹 Portugal (+351)</option><option value="1">🇺🇸 EUA / Canadá (+1)</option><option value="34">🇪🇸 Espanha (+34)</option><option value="39">🇮🇹 Itália (+39)</option><option value="44">🇬🇧 Reino Unido (+44)</option><option value="353">🇮🇪 Irlanda (+353)</option><option value="33">🇫🇷 França (+33)</option><option value="49">🇩🇪 Alemanha (+49)</option><option value="41">🇨🇭 Suíça (+41)</option><option value="31">🇳🇱 Holanda (+31)</option><option value="32">🇧🇪 Bélgica (+32)</option><option value="61">🇦🇺 Austrália (+61)</option><option value="81">🇯🇵 Japão (+81)</option><option value="54">🇦🇷 Argentina (+54)</option><option value="598">🇺🇾 Uruguai (+598)</option><option value="595">🇵🇾 Paraguai (+595)</option><option value="56">🇨🇱 Chile (+56)</option><option value="52">🇲🇽 México (+52)</option><option value="outro">🌍 Outro país</option></select>
+              </span>
+              <input type="tel" id="ddi-outro" inputmode="numeric" maxlength="5" placeholder="+DDI" aria-label="Código do país (DDI)" />
               <input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric"
                      autocomplete="tel-national" maxlength="15" placeholder="(11) 98765-4321" />
             </div>
@@ -592,7 +604,22 @@
 
       /* ---- máscara do WhatsApp: (DD) NNNNN-NNNN ---- */
       var campoWhats = document.getElementById('whatsapp');
+      var paisEl = document.getElementById('pais'), ddiEl = document.getElementById('ddi-outro');
+      function ehBR() { return paisEl.value === '55'; }
+      function ddiAtual() { return paisEl.value === 'outro' ? ddiEl.value.replace(/\D/g, '').slice(0, 4) : paisEl.value; }
+      ddiEl.addEventListener('input', function () { ddiEl.value = ddiEl.value.replace(/\D/g, '').slice(0, 4); });
+      paisEl.addEventListener('change', function () {
+        var p = paisEl.value, br = p === '55';
+        document.getElementById('pais-rot').textContent = p === 'outro' ? '🌍 +' : paisEl.options[paisEl.selectedIndex].text.split(' ')[0] + ' +' + p;
+        ddiEl.style.display = p === 'outro' ? 'block' : 'none';
+        document.getElementById('rot-whatsapp').textContent = br ? 'WhatsApp com DDD' : 'WhatsApp';
+        campoWhats.placeholder = br ? '(11) 98765-4321' : 'Número com código de área';
+        campoWhats.maxLength = br ? 15 : 20;
+        campoWhats.value = campoWhats.value.replace(/\D/g, '');
+        campoWhats.dispatchEvent(new Event('input'));
+      });
       campoWhats.addEventListener('input', function () {
+        if (!ehBR()) { campoWhats.value = campoWhats.value.replace(/[^\d ]/g, '').slice(0, 20); return; }
         var d = campoWhats.value.replace(/\D/g, '').slice(0, 11);
         var v = d;
         if (d.length > 2 && d.length <= 6) v = '(' + d.slice(0, 2) + ') ' + d.slice(2);
@@ -664,7 +691,9 @@
         var nome = document.getElementById('nome').value.trim();
         var digitos = campoWhats.value.replace(/\D/g, '');
         var nomeOk = nome.length >= 3;
-        var whatsOk = digitos.length === 11 && digitos.charAt(2) === '9';
+        var whatsOk = ehBR()
+          ? digitos.length === 11 && digitos.charAt(2) === '9'
+          : /^\d{1,4}$/.test(ddiAtual()) && ddiAtual() !== '55' && digitos.length >= 6 && digitos.length <= 14;
 
         erro('nome', !nomeOk);
         erro('whatsapp', !whatsOk);
@@ -678,7 +707,7 @@
         btn.textContent = 'Entrando…';
 
         var id = idDaVisita();
-        var corpo = { lead_id: id, event_id: id, nome: nome, whatsapp: '+55' + digitos,
+        var corpo = { lead_id: id, event_id: id, nome: nome, whatsapp: '+' + ddiAtual() + digitos,
                       slug: SLUG, origem: 'entrada-live',
                       // Deriva do mapa LIVES: escrito à mão, toda live que não
                       // fosse o Japão gravava "Japão 2027" na coluna Live da

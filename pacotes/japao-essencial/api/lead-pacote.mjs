@@ -18,6 +18,8 @@ const SCORES = new Set(['Quente', 'Morno', 'Frio'])
 const str = (v, max) => String(v ?? '').slice(0, max)
 
 function normalizarWhatsapp(valor) {
+  // 02/12/2026: número de fora do Brasil chega com +DDI e segue intacto.
+  { const b = String(valor || '').trim(), d = b.replace(/\D/g, ''); if (b.startsWith('+') && !d.startsWith('55') && d.length >= 8) return `+${d}` }
   const d = String(valor || '').replace(/\D/g, '')
   const semDDI = d.startsWith('55') && d.length > 11 ? d.slice(2) : d
   return semDDI ? `+55${semDDI}` : ''
@@ -61,7 +63,7 @@ export default async function handler(req, res) {
     res.status(400).json({ ok: false, error: 'nome_invalido' })
     return
   }
-  if (lead.whatsapp.length < 13) {
+  if (lead.whatsapp.length < (lead.whatsapp.startsWith('+55') ? 13 : 9)) {
     res.status(400).json({ ok: false, error: 'whatsapp_invalido' })
     return
   }

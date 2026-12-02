@@ -94,6 +94,8 @@ function semEmoji(v) {
 
 /** +55 + DDD + 9 + número. Número antigo de 8 dígitos ganha o 9 (igual o n8n). */
 function telefoneComNove(e164) {
+  // 02/12/2026: número de fora do Brasil (+DDI ≠ 55): sem regra de DDD/9.
+  { const b = String(e164 || '').trim(), d = b.replace(/\D/g, ''); if (b.startsWith('+') && !d.startsWith('55')) return `+${d}` }
   let d = String(e164 || '').replace(/\D/g, '')
   if (d.startsWith('55') && d.length >= 12) d = d.slice(2)
   const ddd = d.slice(0, 2)

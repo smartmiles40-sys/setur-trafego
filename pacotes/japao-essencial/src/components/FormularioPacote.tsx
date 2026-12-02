@@ -3,6 +3,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 
 import { captacao, expedicao, investimento } from "../data/expedicao";
 import { cn } from "@/lib/utils";
+import { useWhatsapp, SeletorPais } from "./CampoWhatsapp";
 
 /**
  * FORMULÁRIO DO PACOTE (doc "Ajustes nas páginas do site – Expedições 2027",
@@ -47,13 +48,6 @@ function leadScore(quando: string, investimentoResp: string) {
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "gclid", "fbclid"];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const mascaraWhatsapp = (v: string) => {
-  const d = v.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d ? `(${d}` : "";
-  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-};
 
 const mascaraInstagram = (v: string) => {
   const h = v.replace(/\s|@/g, "").replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30);
@@ -128,7 +122,7 @@ const campo =
 export default function FormularioPacote() {
   const [etapa, setEtapa] = useState<1 | 2 | 3>(1);
   const [nome, setNome] = useState("");
-  const [whats, setWhats] = useState("");
+  const tel = useWhatsapp(); // 02/12/2026: WhatsApp com país (DDI)
   const [email, setEmail] = useState("");
   const [instagram, setInstagram] = useState("");
   const [quando, setQuando] = useState("");
@@ -140,7 +134,7 @@ export default function FormularioPacote() {
   const [erro, setErro] = useState("");
   const [faltando, setFaltando] = useState<string[]>([]);
 
-  const whatsappE164 = `+55${whats.replace(/\D/g, "")}`;
+  const whatsappE164 = tel.e164;
 
   const irPara = (n: 1 | 2 | 3) => {
     setErro("");
@@ -150,9 +144,9 @@ export default function FormularioPacote() {
   };
 
   const avancar1 = () => {
-    const d = whats.replace(/\D/g, "");
+    const erroTel = tel.validar();
     if (nome.trim().length < 3) return setErro("Digite seu nome completo");
-    if (d.length !== 11 || d[2] !== "9") return setErro("Confira o WhatsApp: celular com DDD, 11 números");
+    if (erroTel) return setErro(erroTel);
     if (!EMAIL_RE.test(email.trim())) return setErro("Digite um e-mail válido");
     if (instagram.replace("@", "").trim().length < 2) return setErro("Digite seu @ do Instagram");
     pushDataLayer("form_step_complete", { step: 1 });
@@ -296,17 +290,22 @@ export default function FormularioPacote() {
                     Nome completo
                     <input className={campo} value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="name" />
                   </label>
-                  <label className="mt-4 block text-sm font-semibold text-dark-teal">
-                    WhatsApp com DDD
-                    <input
-                      className={campo}
-                      value={whats}
-                      onChange={(e) => setWhats(mascaraWhatsapp(e.target.value))}
-                      inputMode="tel"
-                      autoComplete="tel-national"
-                      placeholder="(11) 98765-4321"
-                    />
-                  </label>
+                  <div className="mt-4 block text-sm font-semibold text-dark-teal">
+                    <span id="rotulo-whats">{tel.rotulo}</span>
+                    <div className="mt-2 flex gap-2">
+                      <SeletorPais tel={tel} classeCaixa={cn(campo, "!mt-0")} />
+                      <input
+                        aria-labelledby="rotulo-whats"
+                        className={cn(campo, "!mt-0 min-w-0 flex-1")}
+                        value={tel.numero}
+                        onChange={(e) => tel.setNumero(e.target.value)}
+                        inputMode="tel"
+                        autoComplete="tel-national"
+                        maxLength={tel.maxLength}
+                        placeholder={tel.placeholder}
+                      />
+                    </div>
+                  </div>
                   <label className="mt-4 block text-sm font-semibold text-dark-teal">
                     E-mail
                     <input

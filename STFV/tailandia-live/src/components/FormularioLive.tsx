@@ -9,6 +9,7 @@ import {
 import { ArrowRight, Check, MessageCircle } from 'lucide-react'
 import { live, tituloProduto, doProduto, plataformaPelo } from '../data/live'
 import { rotuloCompleto, rotuloSemFuso } from '../lib/calendario'
+import { useWhatsapp, SeletorPais } from './CampoWhatsapp'
 import { assinarEnvio, lerEnvio, registrarEnvio, type Enviado } from '../lib/envio'
 
 /**
@@ -127,15 +128,6 @@ function dispararLeadNoMeta(leadId: string) {
   }
 }
 
-/** Máscara de exibição: (DD) NNNNN-NNNN */
-function mascaraWhatsapp(valor: string) {
-  const d = valor.replace(/\D/g, '').slice(0, 11)
-  if (d.length <= 2) return d
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
-}
-
 function gerarLeadId() {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
   return `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
@@ -172,7 +164,9 @@ export default function FormularioLive({ posicao = 'hero' }: { posicao?: Posicao
   const id = (base: string) => `${base}${sufixo}`
 
   const [nome, setNome] = useState('')
-  const [whatsapp, setWhatsapp] = useState('')
+  // 02/12/2026: WhatsApp com país (DDI) — ver CampoWhatsapp.tsx
+  const tel = useWhatsapp()
+  const whatsapp = tel.e164
   const [email, setEmail] = useState('')
   const [erros, setErros] = useState<Record<string, string>>({})
   const [enviando, setEnviando] = useState(false)
@@ -294,9 +288,9 @@ export default function FormularioLive({ posicao = 'hero' }: { posicao?: Posicao
         setErro('nome', 'Digite seu nome completo')
         ok = false
       }
-      const wDigits = whatsapp.replace(/\D/g, '')
-      if (PEDE_WHATSAPP && (wDigits.length !== 11 || wDigits[2] !== '9')) {
-        setErro('whatsapp', 'Digite um celular válido com DDD (11 dígitos). Ex.: (11) 98765-4321')
+      const erroTel = PEDE_WHATSAPP ? tel.validar() : ''
+      if (erroTel) {
+        setErro('whatsapp', erroTel)
         ok = false
       }
       const emailLimpo = email.trim().toLowerCase()
@@ -320,7 +314,7 @@ export default function FormularioLive({ posicao = 'hero' }: { posicao?: Posicao
         leadId = gerarLeadId()
       }
 
-      const whatsappE164 = PEDE_WHATSAPP ? `+55${wDigits}` : ''
+      const whatsappE164 = PEDE_WHATSAPP ? whatsapp : ''
       const emailOk = PEDE_EMAIL ? emailLimpo : ''
       const payload = {
         lead_id: leadId,
@@ -429,21 +423,24 @@ export default function FormularioLive({ posicao = 'hero' }: { posicao?: Posicao
       {PEDE_WHATSAPP && (
         <div className="mt-4 md:mt-5">
           <label htmlFor={id('whatsapp')} className="input-label">
-            WhatsApp com DDD
+            {tel.rotulo}
           </label>
-          <input
-            type="tel"
-            id={id('whatsapp')}
-            name="whatsapp"
-            className={`input ${erros.whatsapp ? 'input-error' : ''}`}
-            required
-            maxLength={15}
-            inputMode="numeric"
-            autoComplete="tel-national"
-            placeholder="(11) 98765-4321"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(mascaraWhatsapp(e.target.value))}
-          />
+          <div className="flex gap-2">
+            <SeletorPais tel={tel} classeCaixa="input" erro={!!erros.whatsapp} />
+            <input
+              type="tel"
+              id={id('whatsapp')}
+              name="whatsapp"
+              className={`input min-w-0 flex-1 ${erros.whatsapp ? 'input-error' : ''}`}
+              required
+              maxLength={tel.maxLength}
+              inputMode="numeric"
+              autoComplete="tel-national"
+              placeholder={tel.placeholder}
+              value={tel.numero}
+              onChange={(e) => tel.setNumero(e.target.value)}
+            />
+          </div>
           {erros.whatsapp && <p className="field-error">{erros.whatsapp}</p>}
         </div>
       )}

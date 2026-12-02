@@ -570,8 +570,16 @@
       <input type="text" id="nome" autocomplete="name">
       <div class="err" id="e-nome">Digite nome e sobrenome</div>
 
-      <label class="f" for="whats">WhatsApp com DDD</label>
-      <input type="tel" id="whats" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678">
+      <label class="f" for="whats" id="rot-whats">WhatsApp com DDD</label>
+      <!-- 02/12/2026: WhatsApp com país (DDI). Brasil é o padrão; fora do Brasil vai +DDI. -->
+      <div style="display:flex;gap:8px">
+        <div style="position:relative;flex:0 0 96px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;box-sizing:border-box">
+          <span id="pais-rot" style="white-space:nowrap">🇧🇷 +55</span><span aria-hidden="true" style="opacity:.6;font-size:10px">▼</span>
+          <select id="pais" aria-label="País do telefone" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"><option value="55">🇧🇷 Brasil (+55)</option><option value="351">🇵🇹 Portugal (+351)</option><option value="1">🇺🇸 EUA / Canadá (+1)</option><option value="34">🇪🇸 Espanha (+34)</option><option value="39">🇮🇹 Itália (+39)</option><option value="44">🇬🇧 Reino Unido (+44)</option><option value="353">🇮🇪 Irlanda (+353)</option><option value="33">🇫🇷 França (+33)</option><option value="49">🇩🇪 Alemanha (+49)</option><option value="41">🇨🇭 Suíça (+41)</option><option value="31">🇳🇱 Holanda (+31)</option><option value="32">🇧🇪 Bélgica (+32)</option><option value="61">🇦🇺 Austrália (+61)</option><option value="81">🇯🇵 Japão (+81)</option><option value="54">🇦🇷 Argentina (+54)</option><option value="598">🇺🇾 Uruguai (+598)</option><option value="595">🇵🇾 Paraguai (+595)</option><option value="56">🇨🇱 Chile (+56)</option><option value="52">🇲🇽 México (+52)</option><option value="outro">🌍 Outro país</option></select>
+        </div>
+        <input type="tel" id="ddi" inputmode="numeric" maxlength="5" placeholder="+DDI" aria-label="Código do país (DDI)" style="display:none;flex:0 0 76px;width:76px">
+        <input type="tel" id="whats" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678" style="flex:1;min-width:0">
+      </div>
       <div class="err" id="e-whats">Confira seu WhatsApp</div>
 
       <label class="f" for="email">E-mail <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
@@ -739,9 +747,24 @@
     };
   }
   var whats = document.getElementById('whats');
-  whats.addEventListener('input', function () {
+  var paisEl = document.getElementById('pais'), ddiEl = document.getElementById('ddi');
+  function ehBR() { return paisEl.value === '55'; }
+  function ddiAtual() { return paisEl.value === 'outro' ? ddiEl.value.replace(/\D/g, '').slice(0, 4) : paisEl.value; }
+  function mascaraWhats() {
+    if (!ehBR()) { whats.value = whats.value.replace(/[^\d ]/g, '').slice(0, 20); return; }
     var d = whats.value.replace(/\D/g, '').slice(0, 11);
     whats.value = d.length <= 2 ? d : d.length <= 7 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  whats.addEventListener('input', mascaraWhats);
+  ddiEl.addEventListener('input', function () { ddiEl.value = ddiEl.value.replace(/\D/g, '').slice(0, 4); });
+  paisEl.addEventListener('change', function () {
+    var p = paisEl.value, br = p === '55';
+    document.getElementById('pais-rot').textContent = p === 'outro' ? '🌍 +' : paisEl.options[paisEl.selectedIndex].text.split(' ')[0] + ' +' + p;
+    ddiEl.style.display = p === 'outro' ? '' : 'none';
+    document.getElementById('rot-whats').textContent = br ? 'WhatsApp com DDD' : 'WhatsApp';
+    whats.placeholder = br ? '(11) 91234-5678' : 'Número com código de área';
+    whats.value = whats.value.replace(/\D/g, '');
+    mascaraWhats();
   });
 
   document.getElementById('next').addEventListener('click', function () {
@@ -749,7 +772,9 @@
     var partes = d.nome.split(/\s+/).filter(function (p) { return p.replace(/[^A-Za-zÀ-ÿ]/g, '').length >= 2; });
     var ddd = parseInt(d.tel.slice(0, 2), 10);
     var a = show('e-nome', partes.length < 2);
-    var b = show('e-whats', d.tel.length !== 11 || ddd < 11 || d.tel[2] !== '9' || /^(\d)\1+$/.test(d.tel) || d.tel.slice(2) === '912345678');
+    var b = show('e-whats', ehBR()
+      ? (d.tel.length !== 11 || ddd < 11 || d.tel[2] !== '9' || /^(\d)\1+$/.test(d.tel) || d.tel.slice(2) === '912345678')
+      : (!/^\d{1,4}$/.test(ddiAtual()) || ddiAtual() === '55' || d.tel.length < 6 || d.tel.length > 14));
     var c = show('e-email', d.email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email));
     if (a && b && c) {
       if (!ss(LEAD_ID_KEY)) ss(LEAD_ID_KEY, uid());
@@ -773,7 +798,7 @@
     if (!show('e-perg', !(data && inv && prazo))) { dl('form_validation_error', { step: 2 }); return; }
     var leadId = ss(LEAD_ID_KEY) || uid();
     var d = dados();
-    var tel = '+55' + d.tel;
+    var tel = '+' + ddiAtual() + d.tel;
     // lead score igual ao da LP STFV: data sim 10/talvez 5 · investimento cabe 10/parcelamento 5
     var pontos = ({ sim: 10, talvez: 5 }[data.slug] || 0) + ({ cabe: 10, parcelamento: 5 }[inv.slug] || 0);
     var rotulo = pontos >= 20 ? 'Quente' : pontos >= 10 ? 'Morno' : 'Frio';

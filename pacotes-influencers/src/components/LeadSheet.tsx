@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, Check, Loader2, X } from 'lucide-react'
 import { pacotes, pacotePorSlug } from '../data/pacotes'
 import { evento, influenciadorAtual, parametrosDeTracking } from '../lib/origem'
+import { useWhatsapp, SeletorPais } from './CampoWhatsapp'
 
 // Formulário em "bottom sheet", 3 etapas no molde das LPs de expedição:
 //   1. contato (nome, WhatsApp, e-mail, Instagram)
@@ -28,12 +29,6 @@ const DECISAO = ['O quanto antes — quero garantir minha viagem', 'Nos próximo
 
 type Props = { aberto: boolean; pacoteInicial?: string; origemClique?: string; onFechar: () => void }
 
-const mascara = (v: string) => {
-  const d = v.replace(/\D/g, '').slice(0, 11)
-  if (d.length <= 2) return d ? `(${d}` : ''
-  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
-}
 
 const mascaraInstagram = (v: string) => {
   const h = v.replace(/\s|@/g, '').replace(/[^a-zA-Z0-9._]/g, '').slice(0, 30)
@@ -77,7 +72,7 @@ function Opcoes({ titulo, opcoes, valor, onEscolher, erro }: { titulo: string; o
 export function LeadSheet({ aberto, pacoteInicial, origemClique, onFechar }: Props) {
   const [etapa, setEtapa] = useState<1 | 2 | 3>(1)
   const [nome, setNome] = useState('')
-  const [whats, setWhats] = useState('')
+  const tel = useWhatsapp() // 02/12/2026: WhatsApp com país (DDI)
   const [email, setEmail] = useState('')
   const [instagram, setInstagram] = useState('')
   const [pacote, setPacote] = useState(pacoteInicial || '')
@@ -124,9 +119,9 @@ export function LeadSheet({ aberto, pacoteInicial, origemClique, onFechar }: Pro
   }
 
   const avancar1 = () => {
-    const d = whats.replace(/\D/g, '')
+    const erroTel = tel.validar()
     if (nome.trim().length < 3) return setErro('Coloca seu nome completo 🙂')
-    if (d.length !== 11 || d[2] !== '9') return setErro('Confere o WhatsApp: celular com DDD, 11 números')
+    if (erroTel) return setErro(erroTel)
     if (!EMAIL_RE.test(email.trim())) return setErro('Confere o e-mail')
     if (instagram.replace('@', '').length < 2) return setErro('Coloca seu @ do Instagram')
     evento('form_step_complete', { step: 1 })
@@ -161,7 +156,7 @@ export function LeadSheet({ aberto, pacoteInicial, origemClique, onFechar }: Pro
     const payload = {
       lead_id: novoLeadId(),
       nome: nome.trim(),
-      whatsapp: `+55${whats.replace(/\D/g, '')}`,
+      whatsapp: tel.e164,
       email: email.trim().toLowerCase(),
       instagram,
       pacote,
@@ -271,10 +266,13 @@ export function LeadSheet({ aberto, pacoteInicial, origemClique, onFechar }: Pro
                       Nome completo
                       <input className="campo" value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="name" placeholder="Como te chamam?" />
                     </label>
-                    <label className="mt-4 block font-sans text-xs font-semibold uppercase tracking-wider text-ink/60">
-                      WhatsApp
-                      <input className="campo" value={whats} onChange={(e) => setWhats(mascara(e.target.value))} inputMode="tel" autoComplete="tel-national" placeholder="(11) 91234-5678" />
-                    </label>
+                    <div className="mt-4 block font-sans text-xs font-semibold uppercase tracking-wider text-ink/60">
+                      <span id="rotulo-whats">WhatsApp</span>
+                      <div className="mt-1.5 flex gap-2">
+                        <SeletorPais tel={tel} classeCaixa="campo !mt-0" />
+                        <input aria-labelledby="rotulo-whats" className="campo !mt-0 min-w-0 flex-1" value={tel.numero} onChange={(e) => tel.setNumero(e.target.value)} inputMode="tel" autoComplete="tel-national" maxLength={tel.maxLength} placeholder={tel.ehBrasil ? '(11) 91234-5678' : tel.placeholder} />
+                      </div>
+                    </div>
                     <label className="mt-4 block font-sans text-xs font-semibold uppercase tracking-wider text-ink/60">
                       E-mail
                       <input className="campo" value={email} onChange={(e) => setEmail(e.target.value)} type="email" inputMode="email" autoComplete="email" placeholder="voce@email.com" />

@@ -4,6 +4,7 @@ import { expedicao } from '../data/expedicao'
 import { cliquesDoNavegador, guardarPrimeiroToque, lerPrimeiroToque, novoEventId } from '../lib/rastreio'
 import BarraProgresso from './BarraProgresso'
 import VslPlayer from './VslPlayer'
+import { useWhatsapp, SeletorPais } from './CampoWhatsapp'
 
 /**
  * Formulário próprio multi-etapas — padrão "PADRONIZACAO FORMULARIO LP - SE TU FOR"
@@ -137,15 +138,6 @@ function gerarLeadId() {
   return `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
 }
 
-/** Máscara de exibição: (DD) NNNNN-NNNN ou (DD) NNNN-NNNN */
-function mascaraWhatsapp(valor: string) {
-  const d = valor.replace(/\D/g, '').slice(0, 11)
-  if (d.length <= 2) return d
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
-}
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 // ---- Redirecionamento pro WhatsApp ----------------------------------------
@@ -169,7 +161,7 @@ function guardarMensagemWhatsapp(nomeLead: string, telefone: string) {
       WHATSAPP_LEAD_KEY,
       JSON.stringify({
         nome: nomeLead.trim(),
-        telefone: `+55${telefone.replace(/\D/g, '')}`,
+        telefone,
         expedicao: `${expedicao.nome} ${expedicao.ano}`,
         origem: expedicao.fonte,
       }),
@@ -189,7 +181,10 @@ function guardarMensagemWhatsapp(nomeLead: string, telefone: string) {
 export default function FormularioLead({ versao = 'v4' }: { versao?: string } = {}) {
   const [etapa, setEtapa] = useState<1 | 2 | 3>(1)
   const [nome, setNome] = useState('')
-  const [whatsapp, setWhatsapp] = useState('')
+  // 02/12/2026: WhatsApp com país (DDI) — ver CampoWhatsapp.tsx
+  const tel = useWhatsapp()
+  const whatsapp = tel.numero
+  const telefoneE164 = tel.e164
   const [email, setEmail] = useState('')
   const [respostas, setRespostas] = useState<Record<string, string>>({})
   const [erros, setErros] = useState<Record<string, string>>({})
@@ -262,9 +257,9 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
       setErro('nome', 'Digite seu nome completo')
       ok = false
     }
-    const wDigits = whatsapp.replace(/\D/g, '')
-    if (wDigits.length !== 11 || wDigits[2] !== '9') {
-      setErro('whatsapp', 'Digite um celular válido com DDD (11 dígitos). Ex.: (11) 98765-4321')
+    const erroTel = tel.validar()
+    if (erroTel) {
+      setErro('whatsapp', erroTel)
       ok = false
     }
     if (!EMAIL_RE.test(email.trim())) {
@@ -272,7 +267,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
       ok = false
     }
     return ok
-  }, [nome, whatsapp, email, setErro])
+  }, [nome, telefoneE164, email, setErro])
 
   const avancarEtapa = useCallback(() => {
     if (!validarEtapa1()) return
@@ -331,7 +326,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
       const payload = {
         lead_id: leadId,
         nome: nome.trim(),
-        whatsapp: `+55${whatsapp.replace(/\D/g, '')}`,
+        whatsapp: telefoneE164,
         email: email.trim().toLowerCase(),
         expedicao: `Expedição ${expedicao.nome} ${expedicao.ano}`,
         fonte: expedicao.fonte,
@@ -365,7 +360,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
           if (navegou) return
           navegou = true
           sessionStorage.removeItem(LEAD_ID_KEY)
-          guardarMensagemWhatsapp(nome, whatsapp)
+          guardarMensagemWhatsapp(nome, telefoneE164)
           window.location.href = `${import.meta.env.BASE_URL}obrigado.html`
         }
 
@@ -381,7 +376,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
               JSON.stringify({
                 nome: nome.trim(),
                 email: email.trim().toLowerCase(),
-                telefone: `+55${whatsapp.replace(/\D/g, '')}`,
+                telefone: telefoneE164,
                 expedicao: expedicao.nome,
                 origem: expedicao.fonte,
                 destino: expedicao.slug,
@@ -414,7 +409,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
           lead: {
             nome: nome.trim(),
             email: email.trim().toLowerCase(), // SEMPRE minúsculo (chave do Store)
-            whatsapp: `+55${whatsapp.replace(/\D/g, '')}`, // E.164
+            whatsapp: telefoneE164, // E.164
           },
           resp: {
             disponibilidade: slugDaResposta('data', respostas['data']),
@@ -433,7 +428,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
           // Em dev o /api não existe (função roda só na Vercel) — segue o fluxo
           console.warn('[dev] save-lead indisponível, simulando sucesso:', err)
           sessionStorage.removeItem(LEAD_ID_KEY)
-          guardarMensagemWhatsapp(nome, whatsapp)
+          guardarMensagemWhatsapp(nome, telefoneE164)
           window.location.href = `${import.meta.env.BASE_URL}obrigado.html`
           return
         }
@@ -441,7 +436,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
         setEnviando(false)
       }
     },
-    [respostas, nome, whatsapp, email, setErro, videoLiberado, track, versao],
+    [respostas, nome, telefoneE164, email, setErro, videoLiberado, track, versao],
   )
 
   return (
@@ -483,20 +478,23 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
           </div>
 
           <div>
-            <label htmlFor="whatsapp" className="input-label">WhatsApp com DDD</label>
-            <input
-              type="tel"
-              id="whatsapp"
-              name="whatsapp"
-              className={`input ${erros.whatsapp ? 'input-error' : ''}`}
-              required
-              maxLength={15}
-              inputMode="numeric"
-              autoComplete="tel-national"
-              placeholder="(11) 98765-4321"
-              value={whatsapp}
-              onChange={(e) => setWhatsapp(mascaraWhatsapp(e.target.value))}
-            />
+            <label htmlFor="whatsapp" className="input-label">{tel.rotulo}</label>
+            <div className="flex gap-2">
+              <SeletorPais tel={tel} classeCaixa="input" erro={!!erros.whatsapp} />
+              <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+                className={`input min-w-0 flex-1 ${erros.whatsapp ? 'input-error' : ''}`}
+                required
+                maxLength={tel.maxLength}
+                inputMode="numeric"
+                autoComplete="tel-national"
+                placeholder={tel.placeholder}
+                value={whatsapp}
+                onChange={(e) => tel.setNumero(e.target.value)}
+              />
+            </div>
             {erros.whatsapp && <p className="field-error">{erros.whatsapp}</p>}
           </div>
 

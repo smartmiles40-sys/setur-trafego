@@ -76,9 +76,24 @@
     };
   }
   var whats = document.getElementById('whats');
-  whats.addEventListener('input', function () {
+  var paisEl = document.getElementById('pais'), ddiEl = document.getElementById('ddi');
+  function ehBR() { return paisEl.value === '55'; }
+  function ddiAtual() { return paisEl.value === 'outro' ? ddiEl.value.replace(/\D/g, '').slice(0, 4) : paisEl.value; }
+  function mascaraWhats() {
+    if (!ehBR()) { whats.value = whats.value.replace(/[^\d ]/g, '').slice(0, 20); return; }
     var d = whats.value.replace(/\D/g, '').slice(0, 11);
     whats.value = d.length <= 2 ? d : d.length <= 7 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  whats.addEventListener('input', mascaraWhats);
+  ddiEl.addEventListener('input', function () { ddiEl.value = ddiEl.value.replace(/\D/g, '').slice(0, 4); });
+  paisEl.addEventListener('change', function () {
+    var p = paisEl.value, br = p === '55';
+    document.getElementById('pais-rot').textContent = p === 'outro' ? '🌍 +' : paisEl.options[paisEl.selectedIndex].text.split(' ')[0] + ' +' + p;
+    ddiEl.style.display = p === 'outro' ? '' : 'none';
+    document.getElementById('rot-whats').textContent = br ? 'WhatsApp com DDD' : 'WhatsApp';
+    whats.placeholder = br ? '(11) 91234-5678' : 'Número com código de área';
+    whats.value = whats.value.replace(/\D/g, '');
+    mascaraWhats();
   });
 
   document.getElementById('next').addEventListener('click', function () {
@@ -86,7 +101,9 @@
     var partes = d.nome.split(/\s+/).filter(function (p) { return p.replace(/[^A-Za-zÀ-ÿ]/g, '').length >= 2; });
     var ddd = parseInt(d.tel.slice(0, 2), 10);
     var a = show('e-nome', partes.length < 2);
-    var b = show('e-whats', d.tel.length !== 11 || ddd < 11 || d.tel[2] !== '9' || /^(\d)\1+$/.test(d.tel) || d.tel.slice(2) === '912345678');
+    var b = show('e-whats', ehBR()
+      ? (d.tel.length !== 11 || ddd < 11 || d.tel[2] !== '9' || /^(\d)\1+$/.test(d.tel) || d.tel.slice(2) === '912345678')
+      : (!/^\d{1,4}$/.test(ddiAtual()) || ddiAtual() === '55' || d.tel.length < 6 || d.tel.length > 14));
     var c = show('e-email', d.email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email));
     if (a && b && c) {
       if (!ss(LEAD_ID_KEY)) ss(LEAD_ID_KEY, uid());
@@ -110,7 +127,7 @@
     if (!show('e-perg', !(data && inv && prazo))) { dl('form_validation_error', { step: 2 }); return; }
     var leadId = ss(LEAD_ID_KEY) || uid();
     var d = dados();
-    var tel = '+55' + d.tel;
+    var tel = '+' + ddiAtual() + d.tel;
     // lead score igual ao da LP STFV: data sim 10/talvez 5 · investimento cabe 10/parcelamento 5
     var pontos = ({ sim: 10, talvez: 5 }[data.slug] || 0) + ({ cabe: 10, parcelamento: 5 }[inv.slug] || 0);
     var rotulo = pontos >= 20 ? 'Quente' : pontos >= 10 ? 'Morno' : 'Frio';

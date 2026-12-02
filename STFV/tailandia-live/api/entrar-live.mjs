@@ -24,6 +24,8 @@ const TRACK_KEYS = [
 
 /** Normaliza para E.164 brasileiro. Devolve '' se não der para aproveitar. */
 function normalizarWhatsapp(valor) {
+  // 02/12/2026: número de fora do Brasil chega com +DDI e segue intacto.
+  { const b = String(valor || '').trim(), d = b.replace(/\D/g, ''); if (b.startsWith('+') && !d.startsWith('55') && d.length >= 8) return `+${d}` }
   const digitos = String(valor ?? '').replace(/\D/g, '')
   if (!digitos) return ''
   const semDDI = digitos.startsWith('55') && digitos.length > 11 ? digitos.slice(2) : digitos
@@ -89,7 +91,7 @@ export default async function handler(req, res) {
     res.status(400).json({ ok: false, error: 'nome_invalido' })
     return
   }
-  if (registro.whatsapp.length < 13) { // +55 + ao menos 10 dígitos
+  if (registro.whatsapp.length < (registro.whatsapp.startsWith('+55') ? 13 : 9)) { // +55 + ao menos 10 dígitos
     res.status(400).json({ ok: false, error: 'whatsapp_invalido' })
     return
   }

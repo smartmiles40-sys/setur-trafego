@@ -36,6 +36,8 @@ const RASTREIO_KEYS = ['fbc', 'fbp', 'ga_client_id', 'event_id', 'landing_page',
 
 /** Payload/CRM sempre recebem +55 + dígitos (ex.: +5542984265706). */
 function normalizarWhatsapp(valor) {
+  // 02/12/2026: número de fora do Brasil chega com +DDI e segue intacto.
+  { const b = String(valor || '').trim(), d = b.replace(/\D/g, ''); if (b.startsWith('+') && !d.startsWith('55') && d.length >= 8) return `+${d}` }
   const digitos = String(valor || '').replace(/\D/g, '')
   const semDDI = digitos.startsWith('55') && digitos.length > 11 ? digitos.slice(2) : digitos
   return semDDI ? `+55${semDDI}` : ''
@@ -121,7 +123,7 @@ export default async function handler(req, res) {
     res.status(400).json({ ok: false, error: 'nome_invalido' })
     return
   }
-  const temWhatsapp = lead.whatsapp.length >= 13 // +55 + ao menos 10 dígitos
+  const temWhatsapp = lead.whatsapp.length >= (lead.whatsapp.startsWith('+55') ? 13 : 9) // +55 + ao menos 10 dígitos
   const temEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)
   if (!temWhatsapp && !temEmail) {
     res.status(400).json({ ok: false, error: 'contato_invalido' })

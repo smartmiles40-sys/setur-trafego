@@ -29,13 +29,20 @@ import type { ConfigLive } from './live-japao'
  * Passada a última, fica na última. Os mesmos pares estão em `sessoes` no mapa
  * `LIVES` de public/entrar.html — trocou aqui, troque lá.
  */
+// 03/12/2026: hotwebinars (AppLive) dia sim dia não às 20h, intercalados com o
+// Japão, de 03/12 a 23/12. (Fila de novembro removida: todas já passaram.)
 const SESSOES_TAILANDIA = [
-  { inicioISO: '2026-11-17T20:00:00-03:00', meetUrl: 'https://meet.google.com/fbs-yykv-uzp' },
-  // 19/11 21h (AppLive tailandia1911) SAIU em 19/11/2026, a pedido do time.
-  { inicioISO: '2026-11-22T20:00:00-03:00', meetUrl: 'https://meet.google.com/grn-axis-xqf' }, // live no Meet, movida de 24/11 (19/11/2026)
-  // 24/11 20h no Meet SAIU (19/11/2026): o horário ficou com a super live de lançamento da Turquia & Grécia 2028.
-  { inicioISO: '2026-11-26T20:00:00-03:00', meetUrl: 'https://meet.google.com/kvq-dkps-ixx' }, // ao vivo no Meet (26/11/2026)
-  { inicioISO: '2026-11-28T21:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia2811/' }, // hotwebinar (AppLive)
+  { inicioISO: '2026-12-03T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia0312/' },
+  { inicioISO: '2026-12-05T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia0512/' },
+  { inicioISO: '2026-12-07T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia0712/' },
+  { inicioISO: '2026-12-09T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia0912/' },
+  { inicioISO: '2026-12-11T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1112/' },
+  { inicioISO: '2026-12-13T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1312/' },
+  { inicioISO: '2026-12-15T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1512/' },
+  { inicioISO: '2026-12-17T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1712/' },
+  { inicioISO: '2026-12-19T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1912/' },
+  { inicioISO: '2026-12-21T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia2112/' },
+  { inicioISO: '2026-12-23T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia2312/' },
 ]
 const DURACAO_TAILANDIA_MIN = 60
 const SESSAO_TAILANDIA =

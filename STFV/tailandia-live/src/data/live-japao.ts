@@ -43,12 +43,19 @@
  * não terminou (início + duracaoMinutos); passada a última, fica na última.
  * Os mesmos pares estão em `sessoes` no mapa `LIVES` de public/entrar.html.
  */
+// 03/12/2026: hotwebinars (AppLive) dia sim dia não às 20h, intercalados com a
+// Tailândia, de 04/12 a 22/12. (Fila de novembro removida: todas já passaram.)
 const SESSOES_JAPAO = [
-  { inicioISO: '2026-11-18T21:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina1811/' },
-  { inicioISO: '2026-11-20T21:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina2011/' },
-  { inicioISO: '2026-11-24T21:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina2411/' },
-  { inicioISO: '2026-11-27T21:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina2711/' },
-  { inicioISO: '2026-11-29T20:00:00-03:00', meetUrl: 'https://meet.google.com/dfw-vtuf-yjz' },
+  { inicioISO: '2026-12-04T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina0412/' },
+  { inicioISO: '2026-12-06T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina0612/' },
+  { inicioISO: '2026-12-08T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina0812/' },
+  { inicioISO: '2026-12-10T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina1012/' },
+  { inicioISO: '2026-12-12T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina1212/' },
+  { inicioISO: '2026-12-14T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina1412/' },
+  { inicioISO: '2026-12-16T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina1612/' },
+  { inicioISO: '2026-12-18T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina1812/' },
+  { inicioISO: '2026-12-20T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina2012/' },
+  { inicioISO: '2026-12-22T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/japaoechina2212/' },
 ]
 const SESSAO_JAPAO =
   SESSOES_JAPAO.find((s) => new Date(s.inicioISO).getTime() + 60 * 60_000 > Date.now()) ??

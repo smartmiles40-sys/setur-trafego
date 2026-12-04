@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import FloatingOrnaments from './FloatingOrnaments'
 import { expedicao, galeria, opcoesItens } from '../data/expedicao'
+import Imagem from './Imagem'
 
 const iconeMap = { Leaf, Mountain, Snowflake, Sun, Palmtree, Compass } as const
 
@@ -83,8 +84,9 @@ export default function Opcoes() {
               >
                 <div className="bg-white p-2 pb-8 md:pb-10 rounded-md shadow-[0_10px_30px_rgba(9,40,43,0.18)] h-full">
                   <div className="w-full h-full rounded-sm overflow-hidden bg-soft-green">
-                    <img
+                    <Imagem
                       src={img.src}
+                      sizes="(min-width: 768px) 320px, 240px"
                       alt={img.alt}
                       className="w-full h-full object-cover"
                       loading="lazy"
@@ -94,9 +96,14 @@ export default function Opcoes() {
                       }}
                     />
                   </div>
-                  <div className="absolute bottom-2 left-0 right-0 text-center">
-                    <span className="font-serif italic text-[10px] md:text-xs text-dark-teal/70">
-                      {img.alt}
+                  {/* legenda curta, sempre numa linha só: a descrição longa fica no alt
+                      (com ela a legenda quebrava em 3 linhas e subia em cima da foto) */}
+                  <div className="absolute bottom-2 md:bottom-3 left-2 right-2 text-center">
+                    <span
+                      className="block truncate font-serif italic text-[10px] md:text-xs leading-tight text-dark-teal/70"
+                      title={img.alt}
+                    >
+                      {(img as { legenda?: string }).legenda ?? img.alt}
                     </span>
                   </div>
                 </div>
@@ -238,7 +245,7 @@ export default function Opcoes() {
               </div>
               <p className="font-serif text-xl md:text-2xl font-bold text-dark-teal leading-none whitespace-nowrap">
                 R$ {expedicao.faixaInvestimento.min.toLocaleString('pt-BR')}
-                <span className="font-normal text-dark-teal/40 mx-1.5">a</span>
+                <span className="font-sans text-sm font-normal text-dark-teal/65 mx-1.5">a</span>
                 R$ {expedicao.faixaInvestimento.max.toLocaleString('pt-BR')}
               </p>
             </div>
@@ -256,8 +263,6 @@ export default function Opcoes() {
 
             <div className="relative mt-5 flex items-center justify-center gap-2 text-xs md:text-sm text-dark-teal/60">
               <MapPin size={12} />
-              <span>Grupos reduzidos</span>
-              <span className="text-dark-teal/25">·</span>
               <span>Vagas limitadas</span>
             </div>
           </div>

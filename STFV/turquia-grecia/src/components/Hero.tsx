@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Clouds from './Clouds'
 import { expedicao } from '../data/expedicao'
+import ContagemRegressiva from './ContagemRegressiva'
+import Imagem from './Imagem'
 
 export default function Hero() {
   return (
@@ -9,9 +11,10 @@ export default function Hero() {
       {/* Background image with Ken Burns */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 ken-burns">
-          <img
+          <Imagem
             src={expedicao.heroImage}
-            alt={`Expedição ${expedicao.nome}`}
+            prioridade
+            alt={expedicao.heroAlt}
             className="w-full h-full object-cover"
           />
         </div>
@@ -26,7 +29,7 @@ export default function Hero() {
         aria-hidden
       >
         <motion.span
-          initial={{ opacity: 0.06, scale: 1.1 }}
+          initial={{ opacity: 0, scale: 1.1 }}
           animate={{ opacity: 0.06, scale: 1 }}
           transition={{ duration: 2.2, ease: 'easeOut', delay: 0.4 }}
           className="num-stamp-solid text-off-white"
@@ -67,7 +70,7 @@ export default function Hero() {
                 transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
                 className="inline-block serif-italic font-normal text-off-white/95 text-[clamp(2.25rem,6vw,4.5rem)] leading-none"
               >
-                Expedição
+                Expedição{' '}
               </motion.span>
             </div>
 
@@ -77,7 +80,7 @@ export default function Hero() {
                 initial={{ y: '110%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-                className="inline-block text-[clamp(4rem,13vw,10rem)] font-black tracking-[-0.035em] leading-[0.95]"
+                className="inline-block text-[clamp(4rem,13vw,10rem)] md:text-[clamp(4rem,10.4vw,8.6rem)] font-black tracking-[-0.035em] leading-[0.95]"
               >
                 {expedicao.nome} <span className="text-lime">{expedicao.ano}</span>
               </motion.span>
@@ -102,15 +105,18 @@ export default function Hero() {
             {expedicao.slogan}
           </motion.p>
 
+          {/* Cronômetro até o embarque — padrão das LPs 2028 */}
+          <ContagemRegressiva className="mb-10" />
+
           {/* 4. CTA */}
           <motion.a
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.1 }}
-            href="#roteiro"
+            href="#formulario"
             className="btn-primary text-base md:text-xl px-6 md:px-14 py-4 md:py-5 shadow-2xl group max-w-[calc(100vw-2rem)]"
           >
-            Quero ver o roteiro
+            Quero seguir os próximos passos
             <ArrowRight
               size={20}
               className="transition-transform group-hover:translate-x-1"

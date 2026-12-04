@@ -11,12 +11,12 @@ export const expedicao = {
   sourceId: 'UC_8B5WEV',
   nome: 'Turquia e Grécia',
   nomeUpper: 'TURQUIA & GRÉCIA',
-  ano: 2027,
-  dataInicio: '2027-06-26',
-  dataInicioLabel: '26 de junho',
-  dataFimLabel: '8 de julho',
-  dataRange: '26 de junho a 8 de julho de 2027',
-  dataResumoCurto: 'Turquia+Grécia · 26 jun – 8 jul',
+  ano: 2028,
+  dataInicio: '2028-05-27',
+  dataInicioLabel: '27 de maio',
+  dataFimLabel: '8 de junho',
+  dataRange: '27 de maio a 8 de junho de 2028',
+  dataResumoCurto: 'Turquia+Grécia · 27 mai – 8 jun',
   duracao: '13 dias',
   duracaoNumero: 13,
   duracaoNumeroLegenda:
@@ -27,7 +27,8 @@ export const expedicao = {
   cidades: ['Istambul', 'Capadócia', 'Kusadasi', 'Santorini', 'Atenas', 'Mykonos', 'Pamukkale'],
   cidadesPrincipaisLinha: 'Istambul · Capadócia · Cruzeiro Egeu · Atenas',
   bandeira: '🇹🇷',
-  heroImage: `${import.meta.env.BASE_URL}assets/turquia-grecia/hero.jpg`,
+  heroImage: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-hero-baloes.jpg`,
+  heroAlt: 'Balões coloridos sobre a Capadócia',
   slogan:
     'Da Mesquita Azul ao pôr do sol em Oia,\numa travessia entre dois berços do mundo.',
   mapaDescricao:
@@ -50,7 +51,7 @@ export const expedicao = {
     'Uma travessia entre dois berços civilizatórios: Istambul histórica, voo de balão na Capadócia, terraços termais de Pamukkale e cruzeiro 4 dias/3 noites pelas ilhas gregas — Patmos, Creta, Santorini, Atenas e Mykonos — com pensão completa a bordo.',
   formularioHeadlineDestino: 'Turquia e Grécia',
   faqDescricao:
-    'Respostas para as principais perguntas sobre nossa Expedição Turquia e Grécia 2027.',
+    'Respostas para as principais perguntas sobre nossa Expedição Turquia e Grécia 2028.',
   // TODO: trilha mediterrânea — definir com o Bruno.
   // A URL abaixo é uma trilha de floresta amazônica (rainforest) herdada do esqueleto,
   // INCOERENTE com Turquia/Grécia. Não substituir por URL adivinhada (risco de 404):
@@ -58,7 +59,8 @@ export const expedicao = {
   musicUrl:
     'https://cdn.pixabay.com/download/audio/2022/03/14/audio_bf5d63a0b8.mp3?filename=rainforest-ambience-birds-and-water-21678.mp3',
   // Faixa de investimento da expedição (min–max), exibida na seção Opções
-  faixaInvestimento: { min: 24000, max: 36000 },
+  // Faixa atualizada em 25/11/2026: R$ 32.000 a R$ 38.000 (antes R$ 34.996).
+  faixaInvestimento: { min: 32000, max: 38000 },
   // Instagram da agência (mesmo @ para todas as expedições)
   instagram: {
     handle: '@setuforeuvouviagens',
@@ -134,11 +136,11 @@ export const incluso = [
 ]
 
 export const galeria = [
-  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-01.jpg`, alt: 'Santa Sofia · Istambul' },
-  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/hero.jpg`, alt: 'Balões na Capadócia' },
-  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-02.jpg`, alt: 'Terraços de Pamukkale' },
-  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-03.jpg`, alt: 'Oia · Santorini' },
-  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-04.jpg`, alt: 'Mykonos' },
+  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-galeria-santa-sofia.jpg`, alt: 'Santa Sofia · Istambul' },
+  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-galeria-baloes.jpg`, alt: 'Balões na Capadócia' },
+  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-galeria-pamukkale.jpg`, alt: 'Terraços de Pamukkale' },
+  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-galeria-oia.jpg`, alt: 'Oia · Santorini' },
+  { src: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-galeria-mykonos.jpg`, alt: 'Mykonos' },
 ]
 
 export const naoIncluso = [
@@ -151,7 +153,7 @@ export const naoIncluso = [
 export const roteiro = [
   {
     dia: 1,
-    data: '26/06',
+    data: '27/05',
     cidade: 'São Paulo',
     titulo: 'Saída do Brasil',
     atividades: [
@@ -161,32 +163,31 @@ export const roteiro = [
       'Início oficial da expedição',
     ],
     logistica: 'Voo internacional GRU → Istambul',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-01.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-01.jpg`,
     destaque: false,
     veiculos: [{ emoji: '✈️', label: 'Voo internacional GRU → Istambul' }],
   },
   {
     dia: 2,
-    data: '27/06',
+    data: '28/05',
     cidade: 'Istambul',
-    titulo: 'Chegada em Istambul & Bósforo',
+    titulo: 'Chegada em Istambul',
     atividades: [
       'Recepção no aeroporto de Istambul',
       'Traslado privativo até o hotel',
       'Check-in e ajuste de fuso',
-      'Passeio de barco pelo Estreito de Bósforo',
+      'Primeira noite em Istambul',
     ],
-    logistica: 'Traslado aeroporto → hotel | Passeio de barco no Bósforo',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-02.jpg`,
+    logistica: 'Traslado aeroporto → hotel | Check-in',
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-02.jpg`,
     destaque: false,
     veiculos: [
       { emoji: '🚐', label: 'Traslado privativo' },
-      { emoji: '⛵', label: 'Barco no Bósforo' },
     ],
   },
   {
     dia: 3,
-    data: '28/06',
+    data: '29/05',
     cidade: 'Istambul',
     titulo: 'Istambul Imperial',
     atividades: [
@@ -195,7 +196,7 @@ export const roteiro = [
       'Grande Bazar e Palácio de Topkapı',
     ],
     logistica: 'Guia em português | Ingressos',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-01.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-03.jpg`,
     destaque: true,
     veiculos: [
       { emoji: '🚶', label: 'Tour a pé pelo centro histórico' },
@@ -203,16 +204,16 @@ export const roteiro = [
   },
   {
     dia: 4,
-    data: '29/06',
+    data: '30/05',
     cidade: 'Istambul → Capadócia',
     titulo: 'Rumo à Capadócia',
     atividades: [
-      'Manhã livre e check-out em Istambul',
-      'Voo de Istambul a Capadócia',
+      'Último dia em Istambul e check-out',
+      'Voo noturno de Istambul a Capadócia',
       'Traslado ao hotel-caverna',
     ],
     logistica: 'Voo Istambul → Capadócia | Transfer | Hotel-caverna',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/hero.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-04.jpg`,
     destaque: true,
     veiculos: [
       { emoji: '✈️', label: 'Voo → Capadócia' },
@@ -221,7 +222,7 @@ export const roteiro = [
   },
   {
     dia: 5,
-    data: '30/06',
+    data: '31/05',
     cidade: 'Capadócia',
     titulo: 'Balão ao amanhecer & Tour Vermelho',
     atividades: [
@@ -231,7 +232,7 @@ export const roteiro = [
       'Cerâmica tradicional em Avanos',
     ],
     logistica: 'Guia | Transporte privativo | Balão incluso',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-05.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-05.jpg`,
     destaque: true,
     veiculos: [
       { emoji: '🎈', label: 'Balão incluso' },
@@ -240,7 +241,7 @@ export const roteiro = [
   },
   {
     dia: 6,
-    data: '01/07',
+    data: '01/06',
     cidade: 'Capadócia',
     titulo: '2ª chance de balão & Tour Verde',
     atividades: [
@@ -250,7 +251,7 @@ export const roteiro = [
       'Mosteiro de Selime e Vale dos Pombos',
     ],
     logistica: 'Guia em português | Transporte privativo',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-06.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-06.jpg`,
     destaque: true,
     veiculos: [
       { emoji: '🚐', label: 'Van privativa' },
@@ -258,26 +259,24 @@ export const roteiro = [
   },
   {
     dia: 7,
-    data: '02/07',
+    data: '02/06',
     cidade: 'Capadócia → Kusadasi',
-    titulo: '3ª chance do balão & deslocamento para Kusadasi',
+    titulo: 'Despedida da Capadócia & deslocamento para Kusadasi',
     atividades: [
-      'Balão: 3ª tentativa opcional caso o clima tenha impedido os voos anteriores',
       'Manhã de despedida da Capadócia',
       'Voo de Capadócia a Kusadasi',
       'Chegada e check-in em Kusadasi',
     ],
     logistica: 'Voo Capadócia → Kusadasi | Hotel em Kusadasi',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-02.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-07.jpg`,
     destaque: true,
     veiculos: [
-      { emoji: '🎈', label: 'Balão (3ª chance)' },
       { emoji: '✈️', label: 'Voo → Kusadasi' },
     ],
   },
   {
     dia: 8,
-    data: '03/07',
+    data: '03/06',
     cidade: 'Kusadasi',
     titulo: 'Embarque no Cruzeiro & Parada em Patmos',
     atividades: [
@@ -286,7 +285,7 @@ export const roteiro = [
       'Parada do Cruzeiro em Patmos — a ilha do Apocalipse',
     ],
     logistica: 'Embarque cruzeiro em Kusadasi | Parada em Patmos · Pensão completa',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-08.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-08.jpg`,
     destaque: true,
     veiculos: [
       { emoji: '🚢', label: 'Cruzeiro 4 dias / 3 noites' },
@@ -294,7 +293,7 @@ export const roteiro = [
   },
   {
     dia: 9,
-    data: '04/07',
+    data: '04/06',
     cidade: 'Creta / Santorini',
     titulo: 'Parada do Cruzeiro em Heraklion e Santorini',
     atividades: [
@@ -302,13 +301,13 @@ export const roteiro = [
       'Parada do Cruzeiro em Santorini',
     ],
     logistica: 'Excursões guiadas | Cruzeiro · Pensão completa',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/galeria-03.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-09.jpg`,
     destaque: true,
     veiculos: [{ emoji: '🚢', label: 'Cruzeiro Creta + Santorini' }],
   },
   {
     dia: 10,
-    data: '05/07',
+    data: '05/06',
     cidade: 'Atenas / Mykonos',
     titulo: 'Parada do Cruzeiro em Atenas & Moinhos de Mykonos',
     atividades: [
@@ -317,24 +316,23 @@ export const roteiro = [
       'Moinhos de vento e Little Venice',
     ],
     logistica: 'City tour Atenas | Escala Mykonos | Cruzeiro · Pensão completa',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-11.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-10.jpg`,
     destaque: true,
     veiculos: [{ emoji: '🚢', label: 'Cruzeiro Atenas + Mykonos' }],
   },
   {
     dia: 11,
-    data: '06/07',
+    data: '06/06',
     cidade: 'Kusadasi → Pamukkale',
-    titulo: 'Éfeso, Casa da Virgem Maria & Pamukkale',
+    titulo: 'Casa da Virgem Maria & Pamukkale',
     atividades: [
       'Desembarque do cruzeiro em Kusadasi',
-      'Ruínas de Éfeso e a Biblioteca de Celso',
       'Casa da Virgem Maria, no Monte Coressos',
       'Deslocamento a Pamukkale',
       'Passeio pelos terraços termais de Pamukkale',
     ],
-    logistica: 'Desembarque | Excursão Éfeso | Traslado a Pamukkale | Terraços',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-09.jpg`,
+    logistica: 'Desembarque | Casa de Maria | Traslado a Pamukkale | Terraços',
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-11.jpg`,
     destaque: true,
     veiculos: [
       { emoji: '🚢', label: 'Desembarque em Kusadasi' },
@@ -343,17 +341,17 @@ export const roteiro = [
   },
   {
     dia: 12,
-    data: '07/07',
+    data: '07/06',
     cidade: 'Pamukkale → Istambul / Brasil',
     titulo: 'Voo de volta ao Brasil',
     atividades: [
       'Café da manhã e check-out do hotel em Pamukkale',
       'Deslocamento até o aeroporto de Istambul',
-      'Embarque no voo internacional de retorno',
+      'Embarque no voo internacional de retorno, às 20h25',
       'Boa viagem de volta',
     ],
     logistica: 'Check-out em Pamukkale → aeroporto de Istambul | Voo internacional → GRU',
-    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/dia-01.jpg`,
+    imagem: `${import.meta.env.BASE_URL}assets/turquia-grecia/tg28-dia-12.jpg`,
     destaque: false,
     veiculos: [
       { emoji: '🚐', label: 'Transfer Pamukkale → aeroporto de Istambul' },
@@ -362,12 +360,12 @@ export const roteiro = [
   },
   {
     dia: 13,
-    data: '08/07',
+    data: '08/06',
     cidade: 'São Paulo',
     titulo: 'Chegada ao Brasil',
     atividades: [
       'Voo internacional de retorno',
-      'Chegada em Guarulhos (GRU)',
+      'Chegada em Guarulhos (GRU), às 03h30',
       'Desembarque com a expedição na bagagem',
       'Despedida do grupo',
     ],
@@ -476,8 +474,8 @@ export const faq = [
     a: 'Sim. Operação 100% regularizada, parceiros licenciados, cruzeiro de companhia consolidada e líder brasileiro acompanhando o grupo do início ao fim. Todos os deslocamentos são planejados com antecedência.',
   },
   {
-    q: 'Qual o clima em junho?',
-    a: 'Junho é alta temporada na região do Mediterrâneo — clima ensolarado, temperaturas entre 22°C e 32°C, ideal para cruzeiro pelas ilhas gregas e dias claros na Capadócia.',
+    q: 'Qual o clima entre o fim de maio e o começo de junho?',
+    a: 'É o começo do verão no Mediterrâneo — clima ensolarado, temperaturas entre 20°C e 30°C, ideal para o cruzeiro pelas ilhas gregas e para os balões da Capadócia, com menos calor e menos lotação que julho.',
   },
 ]
 
@@ -494,6 +492,6 @@ export const gastosPessoais = {
 
 export const whatsappConfig = {
   numero: '', // 29/09/2026: sem número fixo — o WhatsApp é decidido pela rota do QS
-  mensagem: 'Olá! Quero saber mais sobre a Expedição Turquia e Grécia 2027 — 26 de junho a 8 de julho de 2027.',
+  mensagem: 'Olá! Quero saber mais sobre a Expedição Turquia e Grécia 2028 — 27 de maio a 8 de junho de 2028.',
 }
 export const whatsappUrl = `https://qs-turis.vercel.app/api/whatsapp?text=Quero%20seguir%20os%20pr%C3%B3ximos%20passos`

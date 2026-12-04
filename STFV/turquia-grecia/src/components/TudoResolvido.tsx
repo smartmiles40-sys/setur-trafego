@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { X, Leaf, Mountain, Snowflake, Sun, Palmtree, Compass } from 'lucide-react'
 import FloatingOrnaments from './FloatingOrnaments'
 import { expedicao, incluso, naoIncluso } from '../data/expedicao'
+import Imagem from './Imagem'
 
 const iconeMap = { Leaf, Mountain, Snowflake, Sun, Palmtree, Compass } as const
 
@@ -30,7 +31,7 @@ export default function TudoResolvido() {
             transition={{ duration: 0.8, delay: 0.05 }}
             className="font-serif text-[clamp(2rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-off-white mb-6"
           >
-            O que já está resolvido
+            O que já está resolvido{' '}
             <br />
             <span className="serif-italic font-normal text-lime">
               antes mesmo de você embarcar.
@@ -89,8 +90,9 @@ export default function TudoResolvido() {
               className="col-span-2 md:col-span-2 md:row-span-2 relative bg-dark-teal rounded-3xl p-6 md:p-8 overflow-hidden min-h-[240px] md:min-h-[340px]"
             >
               {/* Mesma imagem da Hero */}
-              <img
+              <Imagem
                 src={expedicao.heroImage}
+                sizes="(min-width: 768px) 34vw, 92vw"
                 alt={`Expedição ${expedicao.nome}`}
                 loading="lazy"
                 decoding="async"

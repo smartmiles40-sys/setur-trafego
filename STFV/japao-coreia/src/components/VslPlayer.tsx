@@ -1,0 +1,70 @@
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
+import { Volume2 } from 'lucide-react'
+import { expedicao } from '../data/expedicao'
+
+/**
+ * Player VSL da Etapa 2 do formulário — vídeo próprio, servido de /public.
+ *
+ * SOM: autoplay COM áudio só é liberado em parte dos navegadores (no celular,
+ * praticamente nunca). Quando o navegador recusa, o vídeo toca no MUDO — e sem
+ * um aviso o lead assiste a VSL inteira em silêncio sem perceber, que foi
+ * exatamente o que aconteceu em produção. Por isso a tarja "ativar som": ela só
+ * aparece quando caímos no mudo, e o clique nela é o gesto direto que libera o
+ * áudio em qualquer navegador, iOS incluído.
+ *
+ * memo: o form re-renderiza a cada tecla digitada; sem isso o <video> remontaria
+ * e o vídeo voltaria pro começo no meio da etapa.
+ */
+function VslPlayer() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [semSom, setSemSom] = useState(false)
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    v.play().catch(() => {
+      v.muted = true
+      setSemSom(true)
+      v.play().catch(() => {})
+    })
+  }, [])
+
+  const ativarSom = useCallback(() => {
+    const v = ref.current
+    if (!v) return
+    v.muted = false
+    v.volume = 1
+    setSemSom(false)
+    v.play().catch(() => {})
+  }, [])
+
+  return (
+    <div className="relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-dark-teal/10 bg-black shadow-card-lg">
+      <video
+        ref={ref}
+        id="vsl-player"
+        className="block w-full aspect-video"
+        src={`${import.meta.env.BASE_URL}assets/japao-china/vsl-japao-china.mp4`}
+        poster={expedicao.heroImage}
+        controls
+        playsInline
+        preload="metadata"
+      />
+
+      {semSom && (
+        <button
+          type="button"
+          onClick={ativarSom}
+          className="absolute inset-0 flex items-center justify-center bg-dark-teal/45 backdrop-blur-[2px] transition-colors hover:bg-dark-teal/55"
+        >
+          <span className="flex items-center gap-2.5 rounded-full bg-lime px-5 py-3 text-dark-teal font-bold text-sm md:text-base shadow-[0_10px_30px_rgba(9,40,43,0.45)]">
+            <Volume2 className="h-5 w-5 flex-shrink-0" aria-hidden />
+            Toque para ativar o som
+          </span>
+        </button>
+      )}
+    </div>
+  )
+}
+
+export default memo(VslPlayer)

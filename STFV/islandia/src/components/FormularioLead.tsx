@@ -80,11 +80,7 @@ const PERGUNTAS: Pergunta[] = [
   },
   {
     name: 'investimento',
-    label: `O investimento nessa expedição fica entre R$ ${expedicao.faixaInvestimento.min.toLocaleString(
-      'pt-BR',
-    )} e R$ ${expedicao.faixaInvestimento.max.toLocaleString(
-      'pt-BR',
-    )}. Isso cabe no seu planejamento?`,
+    label: `A faixa de investimento dessa expedição é de R$ ${expedicao.faixaInvestimento.min.toLocaleString('pt-BR')} a R$ ${expedicao.faixaInvestimento.max.toLocaleString('pt-BR')} por pessoa. Isso cabe no seu planejamento?`,
     opcoes: [
       { label: 'Sim, cabe no meu planejamento (à vista ou parcelado)', slug: 'sim' },
       { label: 'Cabe se o parcelamento for bom, quero ver as condições', slug: 'parcelamento' },

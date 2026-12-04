@@ -7,6 +7,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import { expedicao, roteiro } from '../data/expedicao'
+import Imagem from './Imagem'
 
 export default function Roteiro() {
   return (
@@ -46,10 +47,6 @@ export default function Roteiro() {
           >
             {expedicao.roteiroDescricao}
           </motion.p>
-          <p className="text-dark-teal/70 text-sm inline-flex items-center gap-2">
-            <Star size={14} className="fill-lime-dark text-lime-dark" />
-            Os dias marcados são emblemáticos da expedição
-          </p>
         </div>
       </div>
 
@@ -91,8 +88,9 @@ export default function Roteiro() {
               >
                 {/* Image hero */}
                 <div className="relative h-[360px] md:h-[440px] overflow-hidden">
-                  <img
+                  <Imagem
                     src={dia.imagem}
+                    sizes="(min-width: 1280px) 420px, (min-width: 1024px) 44vw, (min-width: 640px) 67vw, 90vw"
                     alt={dia.titulo}
                     className="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.08]"
                     loading="lazy"

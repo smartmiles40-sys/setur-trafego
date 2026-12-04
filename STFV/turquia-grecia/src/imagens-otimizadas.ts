@@ -1,0 +1,27 @@
+// GERADO por scripts/otimizar-imagens.mjs — não edite à mão.
+// Fotos que têm versão leve em _otim/: url -> [largura, altura, [larguras geradas]]
+export const IMAGENS_OTIMIZADAS: Record<string, [number, number, number[]]> = {
+  '/Logo-circular.png': [515, 516, [480]],
+  '/assets/selo-qualidade.png': [249, 320, [249]],
+  '/assets/turquia-grecia/dia-01.jpg': [1600, 1063, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-01.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-02.jpg': [1920, 1111, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-03.jpg': [1920, 1350, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-04.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-05.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-06.jpg': [1920, 1312, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-07.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-08.jpg': [1920, 1188, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-09.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-10.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-11.jpg': [1920, 1281, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-dia-12.jpg': [1920, 1080, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-galeria-baloes.jpg': [1920, 1266, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-galeria-mykonos.jpg': [1920, 1280, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-galeria-oia.jpg': [1920, 1165, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-galeria-pamukkale.jpg': [1920, 1281, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-galeria-santa-sofia.jpg': [1920, 1080, [480, 800, 1200]],
+  '/assets/turquia-grecia/tg28-hero-baloes.jpg': [1920, 1280, [480, 800, 1200, 1920]],
+  '/assets/turquia-grecia/tg28-hero.jpg': [2400, 1600, [480, 800, 1200, 1920]],
+  '/assets/turquia-grecia/vsl-turquia-grecia-2028-capa.jpg': [720, 1280, [480, 720]],
+}

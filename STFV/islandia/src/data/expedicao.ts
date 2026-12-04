@@ -11,12 +11,12 @@ export const expedicao = {
   sourceId: 'UC_3CZW81',
   nome: 'Islândia',
   nomeUpper: 'ISLÂNDIA',
-  ano: 2027,
-  dataInicio: '2027-02-13',
-  dataInicioLabel: '13 de fevereiro',
-  dataFimLabel: '23 de fevereiro',
-  dataRange: '13 a 23 de fevereiro de 2027',
-  dataResumoCurto: 'Islândia · 13–23 fev 2027',
+  ano: 2028,
+  dataInicio: '2028-02-11',
+  dataInicioLabel: '11 de fevereiro',
+  dataFimLabel: '21 de fevereiro',
+  dataRange: '11 a 21 de fevereiro de 2028',
+  dataResumoCurto: 'Islândia · 11–21 fev 2028',
   duracao: '11 dias',
   duracaoNumero: 11,
   duracaoNumeroLegenda:
@@ -28,10 +28,11 @@ export const expedicao = {
   cidadesPrincipaisLinha: 'Reykjavík · Golden Circle · Jökulsárlón · Mývatn',
   bandeira: '🇮🇸',
   heroImage: `${import.meta.env.BASE_URL}assets/islandia/aurora-boreal.jpg`,
+  heroAlt: 'Aurora boreal verde e rosa sobre montanhas da Islândia',
   slogan:
     'Dê a volta completa na ilha do gelo e do fogo,\ncaçando aurora boreal a cada noite.',
   mapaDescricao:
-    'Uma volta completa ao redor da Islândia: das cachoeiras do sul a Jökulsárlón, dos chifres do leste a Mývatn no norte, fechando no Golden Circle e no termal Blue Lagoon — em veículos 4×4 modificados, com caça à aurora boreal todas as noites.',
+    'Uma volta completa ao redor da Islândia: das cachoeiras do sul a Jökulsárlón, dos chifres do leste a Mývatn no norte, fechando no Golden Circle e no termal Blue Lagoon — em vans adaptadas, com caça à aurora boreal todas as noites.',
   mapaTrajetoTexto: 'Reykjavík → Sul → Leste → Norte → Golden Circle → Blue Lagoon',
   mapaDistancia: '~ 1.500 km · volta completa',
   mapaDistanciaCurta: '~1.500 km · 11 dias',
@@ -40,7 +41,7 @@ export const expedicao = {
   tudoResolvidoDescricao:
     'A Islândia no inverno é pura magia — aurora boreal, cachoeiras congeladas, lagoas termais e paisagens que parecem de outro planeta. Para viver tudo isso sem preocupação, cada detalhe precisa ser bem planejado: rotas, horários, clima e as melhores noites para ver a aurora.',
   tudoResolvidoDestaque: 'Na expedição, tudo isso acontece nos bastidores.',
-  tudoResolvidoSubtitulo: 'Hospedagem 3★/4★ + 4×4 modificados',
+  tudoResolvidoSubtitulo: 'Hospedagem 3★/4★ + Van Adaptada',
   roteiroHeadlineDestino: 'a Islândia',
   roteiroHeadlineComplemento: 'em camadas.',
   roteiroDescricao:
@@ -50,34 +51,31 @@ export const expedicao = {
     'Uma volta completa pela Islândia em pleno inverno: Golden Circle, Jökulsárlón, Diamond Beach, Reynisfjara, Mývatn e caça à aurora boreal todas as noites no interior — com Blue Lagoon e Ice Cave inclusos.',
   formularioHeadlineDestino: 'a Islândia',
   faqDescricao:
-    'Respostas para as principais perguntas sobre nossa Expedição Islândia 2027.',
+    'Respostas para as principais perguntas sobre nossa Expedição Islândia 2028.',
   musicUrl:
     'https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0c6ff1ecd.mp3?filename=winter-ambience-snow-and-wind-21478.mp3',
   // Faixa de investimento da expedição (min–max), exibida na seção Opções
-  faixaInvestimento: { min: 40000, max: 46000 },
+  // Faixa atualizada em 25/11/2026: R$ 41.000 a R$ 47.000 (antes R$ 44.990).
+  faixaInvestimento: { min: 41000, max: 47000 },
   // Instagram da agência (mesmo @ para todas as expedições)
   instagram: {
     handle: '@setuforeuvouviagens',
     url: 'https://www.instagram.com/setuforeuvouviagens/',
   },
-  // VSL (vídeo VTurb/ConverteAI) — Etapa 3 do formulário trava o envio por 1 min
-  vsl: {
-    playerId: 'vid-6a3e9b33e172d6fc8663e6bd',
-    playerSrc:
-      'https://scripts.converteai.net/f972c0cf-928d-4614-95cd-e71e2faac7be/players/6a3e9b33e172d6fc8663e6bd/v4/player.js',
-  },
+  // Etapa do vídeo no formulário (o player 2028 toca o mp4 da pasta public; ver VslPlayer)
+  vsl: { playerId: 'vsl-player', playerSrc: '' },
   iconeExpedicao: 'Snowflake' as 'Leaf' | 'Mountain' | 'Snowflake' | 'Sun' | 'Palmtree' | 'Compass',
 }
 
 export const opcoesItens = [
   '11 dias de expedição',
   'Aéreo GRU ↔ Keflavík (ida e volta)',
-  'Veículos 4×4 modificados',
+  'Van Adaptada',
   'Volta completa pela Islândia',
   'Blue Lagoon termal',
   'Ice Cave (caverna de gelo)',
   'Caça à aurora boreal toda noite no interior',
-  'Guia brasileiro + motorista regularizado',
+  'Líder da Expedição e Guia em Português + motorista regularizado',
 ]
 
 export const incluso = [
@@ -89,7 +87,7 @@ export const incluso = [
   },
   {
     icon: 'Truck',
-    title: '4×4 modificados',
+    title: 'Van Adaptada',
     desc: 'Veículos preparados para o inverno',
     emoji: '🚙',
   },
@@ -132,11 +130,11 @@ export const incluso = [
 ]
 
 export const galeria = [
-  { src: `${import.meta.env.BASE_URL}assets/islandia/aurora-boreal.jpg`, alt: 'Aurora Boreal' },
-  { src: `${import.meta.env.BASE_URL}assets/islandia/cachoeira.jpg`, alt: 'Cachoeiras do Sul' },
-  { src: `${import.meta.env.BASE_URL}assets/islandia/jokulsarlon.jpg`, alt: 'Jökulsárlón' },
-  { src: `${import.meta.env.BASE_URL}assets/islandia/diamond-beach.jpg`, alt: 'Diamond Beach' },
-  { src: `${import.meta.env.BASE_URL}assets/islandia/blue-lagoon.jpg`, alt: 'Blue Lagoon' },
+  { src: `${import.meta.env.BASE_URL}assets/islandia/aurora-boreal.jpg`, alt: 'Aurora boreal verde e rosa sobre montanhas da Islândia', legenda: 'Aurora boreal' },
+  { src: `${import.meta.env.BASE_URL}assets/islandia/cachoeira.jpg`, alt: 'Cachoeira vista de dentro de uma gruta no sul da Islândia', legenda: 'Cachoeiras do sul' },
+  { src: `${import.meta.env.BASE_URL}assets/islandia/jokulsarlon.jpg`, alt: 'Aurora boreal sobre a lagoa glaciar de Jökulsárlón com icebergs', legenda: 'Jökulsárlón' },
+  { src: `${import.meta.env.BASE_URL}assets/islandia/diamond-beach.jpg`, alt: 'Blocos de gelo na areia preta da Diamond Beach ao pôr do sol', legenda: 'Diamond Beach' },
+  { src: `${import.meta.env.BASE_URL}assets/islandia/blue-lagoon.jpg`, alt: 'Águas azul-leitosas do Blue Lagoon com vapor e lava ao redor', legenda: 'Blue Lagoon' },
 ]
 
 export const naoIncluso = [
@@ -150,7 +148,7 @@ export const naoIncluso = [
 export const roteiro = [
   {
     dia: 1,
-    data: '13/02',
+    data: '11/02',
     cidade: 'São Paulo',
     titulo: 'Embarque Brasil → Islândia',
     atividades: [
@@ -161,12 +159,13 @@ export const roteiro = [
     ],
     logistica: 'Voo internacional GRU → KEF',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-01-embarque.jpg`,
+    alt: 'Asa de avião sobre as nuvens ao entardecer',
     destaque: false,
     veiculos: [{ emoji: '✈️', label: 'Voo internacional GRU → KEF' }],
   },
   {
     dia: 2,
-    data: '14/02',
+    data: '12/02',
     cidade: 'Reykjavík',
     titulo: 'Chegada em Keflavík',
     atividades: [
@@ -175,14 +174,15 @@ export const roteiro = [
       'Check-in e ajuste de fuso',
       'Primeira noite na Islândia',
     ],
-    logistica: 'Traslado privativo KEF → hotel + check-in',
+    logistica: 'Traslado privativo KEF → hotel | Check-in',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-02-keflavik.jpg`,
+    alt: 'Vista aérea de Keflavík com a estrada e o mar ao fundo',
     destaque: false,
     veiculos: [{ emoji: '🚐', label: 'Traslado privativo' }],
   },
   {
     dia: 3,
-    data: '15/02',
+    data: '13/02',
     cidade: 'Sul',
     titulo: 'Cachoeiras do Sul & Praia Negra',
     atividades: [
@@ -190,15 +190,17 @@ export const roteiro = [
       'Gljúfrabúi escondida dentro do cânion',
       'Skógafoss, a queda mais imponente do sul',
       'Reynisfjara, praia de areia preta · caça à aurora',
+      'Caça à Aurora Boreal',
     ],
-    logistica: '4×4 modificado + guia brasileiro · aurora hunt',
+    logistica: 'Van Adaptada | Líder da Expedição e Guia em Português',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-03-praia-negra.jpg`,
+    alt: 'Formações rochosas de Reynisdrangar na praia de areia preta de Reynisfjara',
     destaque: true,
-    veiculos: [{ emoji: '🚙', label: 'Super Jeep 4×4' }],
+    veiculos: [{ emoji: '🚐', label: 'Van Adaptada' }],
   },
   {
     dia: 4,
-    data: '16/02',
+    data: '14/02',
     cidade: 'Sul → Leste',
     titulo: 'Jökulsárlón, Diamond Beach & Ice Cave',
     atividades: [
@@ -207,17 +209,18 @@ export const roteiro = [
       'Ice Cave, caverna de gelo natural com guia',
       'Caça à aurora boreal',
     ],
-    logistica: '4×4 + ingresso Ice Cave · aurora hunt',
+    logistica: 'Van Adaptada | Ingresso Ice Cave',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-05-jokulsarlon.jpg`,
+    alt: 'Pessoa dentro de uma caverna de gelo azul na Islândia',
     destaque: true,
     veiculos: [
-      { emoji: '🚙', label: '4×4 modificado' },
+      { emoji: '🚐', label: 'Van Adaptada' },
       { emoji: '🧊', label: 'Ice Cave com guia' },
     ],
   },
   {
     dia: 5,
-    data: '17/02',
+    data: '15/02',
     cidade: 'Leste',
     titulo: 'Chifres do Leste & Fiordes',
     atividades: [
@@ -226,30 +229,32 @@ export const roteiro = [
       'Paradas em pontos fotográficos selvagens',
       'Caça à aurora boreal',
     ],
-    logistica: '4×4 + guia brasileiro · aurora hunt',
+    logistica: 'Van Adaptada | Líder da Expedição e Guia em Português',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-05-vestrahorn.jpg`,
+    alt: 'Montanha Vestrahorn ao entardecer sobre campos de vegetação dourada',
     destaque: true,
-    veiculos: [{ emoji: '🚙', label: '4×4 modificado' }],
+    veiculos: [{ emoji: '🚐', label: 'Van Adaptada' }],
   },
   {
     dia: 6,
-    data: '18/02',
+    data: '16/02',
     cidade: 'Nordeste',
     titulo: 'Cachoeiras do Norte & Vales Vulcânicos',
     atividades: [
       'Goðafoss — a cachoeira dos deuses',
       'Cânion Stuðlagil e suas colunas de basalto',
-      'Perpetual Shower, a cachoeira eterna',
+      'Perpetual Shower',
       'Hverir — campo geotérmico fumegante · aurora',
     ],
-    logistica: '4×4 + guia · aurora hunt',
+    logistica: 'Van Adaptada | Líder da Expedição e Guia em Português',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-06-godafoss.jpg`,
+    alt: 'Cachoeira Goðafoss em semicírculo, no norte da Islândia',
     destaque: true,
-    veiculos: [{ emoji: '🚙', label: '4×4 modificado' }],
+    veiculos: [{ emoji: '🚐', label: 'Van Adaptada' }],
   },
   {
     dia: 7,
-    data: '19/02',
+    data: '17/02',
     cidade: 'Mývatn',
     titulo: 'Mývatn, Vulcão Hverfjall & Mar Ártico',
     atividades: [
@@ -258,30 +263,32 @@ export const roteiro = [
       'Lago Mývatn e suas formações vulcânicas',
       'Banho no Mar Ártico · caça à aurora',
     ],
-    logistica: '4×4 + guia · aurora hunt',
+    logistica: 'Van Adaptada | Líder da Expedição e Guia em Português',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-08-oeste.jpg`,
+    alt: 'Cratera do vulcão Hverfjall vista do alto, perto do Lago Mývatn',
     destaque: true,
-    veiculos: [{ emoji: '🚙', label: '4×4 modificado' }],
+    veiculos: [{ emoji: '🚐', label: 'Van Adaptada' }],
   },
   {
     dia: 8,
-    data: '20/02',
+    data: '18/02',
     cidade: 'Sudoeste',
     titulo: 'Friðheimar, Gullfoss & Geysir',
     atividades: [
-      'Friðheimar — estufa de tomates com almoço',
+      'Friðheimar — estufa de tomates com almoço (opcional)',
       'Gullfoss, a cachoeira dourada',
       'Geysir e o gêiser ativo de Strokkur',
       'Caça à aurora boreal',
     ],
-    logistica: '4×4 + guia + ingressos inclusos · aurora hunt',
+    logistica: 'Van Adaptada | Líder da Expedição e Guia em Português | Ingressos inclusos',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-08-fridheimar.jpg`,
+    alt: 'Gêiser Strokkur em erupção sob céu azul',
     destaque: true,
-    veiculos: [{ emoji: '🚙', label: '4×4 modificado' }],
+    veiculos: [{ emoji: '🚐', label: 'Van Adaptada' }],
   },
   {
     dia: 9,
-    data: '21/02',
+    data: '19/02',
     cidade: 'Sudoeste',
     titulo: 'Þingvellir & Blue Lagoon',
     atividades: [
@@ -290,14 +297,15 @@ export const roteiro = [
       'Experiência termal no Blue Lagoon',
       'Última noite na Islândia',
     ],
-    logistica: '4×4 + ingresso Blue Lagoon + guia',
+    logistica: 'Van Adaptada | Ingresso Blue Lagoon | Líder da Expedição e Guia em Português',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-09-thingvellir.jpg`,
+    alt: 'Vista aérea das piscinas termais azuis do Blue Lagoon com neve',
     destaque: true,
     veiculos: [{ emoji: '♨️', label: 'Blue Lagoon termal' }],
   },
   {
     dia: 10,
-    data: '22/02',
+    data: '20/02',
     cidade: 'Keflavík',
     titulo: 'Despedida da Islândia',
     atividades: [
@@ -306,8 +314,9 @@ export const roteiro = [
       'Traslado privativo ao aeroporto de Keflavík',
       'Embarque no voo de retorno',
     ],
-    logistica: 'Traslado privativo hotel → KEF + voo de retorno',
+    logistica: 'Traslado privativo hotel → KEF | Voo de retorno',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-01-embarque.jpg`,
+    alt: 'Asa de avião sobre as nuvens ao entardecer',
     destaque: false,
     veiculos: [
       { emoji: '🚐', label: 'Traslado → aeroporto' },
@@ -316,7 +325,7 @@ export const roteiro = [
   },
   {
     dia: 11,
-    data: '23/02',
+    data: '21/02',
     cidade: 'São Paulo',
     titulo: 'Chegada ao Brasil',
     atividades: [
@@ -327,6 +336,7 @@ export const roteiro = [
     ],
     logistica: 'Voo internacional KEF → GRU',
     imagem: `${import.meta.env.BASE_URL}assets/islandia/dia-01-embarque.jpg`,
+    alt: 'Asa de avião sobre as nuvens ao entardecer',
     destaque: false,
     veiculos: [{ emoji: '✈️', label: 'Voo internacional KEF → GRU' }],
   },
@@ -337,15 +347,15 @@ export const porQue = {
     'Inverno extremo com estradas geladas',
     'Aurora boreal exige caça noturna planejada',
     'Distâncias longas em condição adversa',
-    'Veículos 4×4 modificados são essenciais',
+    'Vans adaptadas são essenciais',
     'Custo Islândia individual é proibitivo',
   ],
   conosco: [
-    '4×4 modificados e motorista licenciado',
+    'Van Adaptada e motorista licenciado',
     'Líder brasileiro acompanhando tudo',
     'Caça à aurora todas as noites no interior',
     'Ice Cave e Blue Lagoon já reservados',
-    'Grupo reduzido e perfis alinhados',
+    'Viajantes com perfis alinhados',
   ],
 }
 
@@ -431,7 +441,7 @@ export const faq = [
   },
   {
     q: 'Os passeios são muito cansativos?',
-    a: 'A expedição tem ritmo confortável com distâncias moderadas em 4×4 e paradas frequentes. A Ice Cave envolve caminhada leve em terreno gelado, mas não exige preparo atlético. Alertaremos em cada dia o nível de esforço esperado.',
+    a: 'A expedição tem ritmo confortável com distâncias moderadas em van adaptada e paradas frequentes. A Ice Cave envolve caminhada leve em terreno gelado, mas não exige preparo atlético. Alertaremos em cada dia o nível de esforço esperado.',
   },
 ]
 
@@ -450,6 +460,6 @@ export const gastosPessoais = {
 
 export const whatsappConfig = {
   numero: '', // 29/09/2026: sem número fixo — o WhatsApp é decidido pela rota do QS
-  mensagem: 'Olá! Quero saber mais sobre a Expedição Islândia 2027 — 13 a 23 de fevereiro de 2027.',
+  mensagem: 'Olá! Quero saber mais sobre a Expedição Islândia 2028 — 11 a 21 de fevereiro de 2028.',
 }
 export const whatsappUrl = `https://qs-turis.vercel.app/api/whatsapp?text=Quero%20seguir%20os%20pr%C3%B3ximos%20passos`

@@ -1,0 +1,20 @@
+// Créditos das fotos do Wikimedia Commons usadas no roteiro desta LP (licenças CC BY-SA / CC0).
+// A licença exige citar autor e licença: aparecem no rodapé (Footer.tsx). Fotos só redimensionadas.
+export const creditosFotos = [
+  { foto: "dia-01", autor: "SuperJet International", licenca: "CC BY-SA 2.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/2.0/", fonte: "https://commons.wikimedia.org/wiki/File:Sukhoi_SuperJet_100_%285114478300%29.jpg" },
+  { foto: "dia-02", autor: "kallerna", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:N_Seoul_Tower_view_2.jpg" },
+  { foto: "dia-03", autor: "Basile Morin", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Eastern_side_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_in_Seoul.jpg" },
+  { foto: "dia-04", autor: "kallerna", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Maebongsan_Observatory_1.jpg" },
+  { foto: "dia-05", autor: "Basile Morin", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_and_blue_sky_in_Bukchon_Hanok_Village_Seoul.jpg" },
+  { foto: "dia-06", autor: "DXR", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Osaka_Business_Park%2C_Southwest_view_from_Osaka_Castle_20190415_1.jpg" },
+  { foto: "dia-07", autor: "Martin Falbisoner", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park%2C_November_2016.jpg" },
+  { foto: "dia-08", autor: "Basile Morin", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg" },
+  { foto: "dia-09", autor: "Basile Morin", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_with_a_tree_on_a_rock_in_the_pond%2C_Kyoto%2C_Japan.jpg" },
+  { foto: "dia-10", autor: "DXR", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Dotonbori_Neon_Sign%2C_Osaka_20190415_1.jpg" },
+  { foto: "dia-11", autor: "MaedaAkihiko", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Series-N700a-Mt.Fuji.jpg" },
+  { foto: "dia-12", autor: "DXR", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Nakamise%2C_Asakusa%2C_Tokyo_as_seen_from_the_Asakusa_Culture_Tourist_Information_Center_20190420_2.jpg" },
+  { foto: "dia-13", autor: "Basile Morin", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D%2C_Shinjuku%2C_Tokyo.jpg" },
+  { foto: "dia-14", autor: "Martin Falbisoner", licenca: "CC BY-SA 3.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fonte: "https://commons.wikimedia.org/wiki/File:Night_in_Shinjuku_3.JPG" },
+  { foto: "dia-15", autor: "Daniel L. Lu (user:dllu)", licenca: "CC BY-SA 4.0", licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fonte: "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_as_seen_from_Mori_Tower.jpg" },
+  { foto: "dia-16", autor: "Wilfredor", licenca: "CC0", licencaUrl: "https://creativecommons.org/publicdomain/zero/1.0/", fonte: "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_8.jpg" },
+]

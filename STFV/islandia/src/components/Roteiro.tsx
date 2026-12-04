@@ -7,6 +7,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import { expedicao, roteiro } from '../data/expedicao'
+import Imagem from './Imagem'
 
 export default function Roteiro() {
   return (
@@ -60,7 +61,7 @@ export default function Roteiro() {
             {expedicao.nome} <span className="text-dark-teal/40 mx-2">—</span>{' '}
             <span className="serif-italic font-normal">Expedição {expedicao.ano}</span>
           </h3>
-          <div className="eyebrow text-dark-teal/50 text-[10px]">
+          <div className="eyebrow text-dark-teal/65 text-[10px]">
             {roteiro.length} dias
           </div>
         </div>
@@ -91,9 +92,10 @@ export default function Roteiro() {
               >
                 {/* Image hero */}
                 <div className="relative h-[360px] md:h-[440px] overflow-hidden">
-                  <img
+                  <Imagem
                     src={dia.imagem}
-                    alt={dia.titulo}
+                    sizes="(min-width: 1280px) 420px, (min-width: 1024px) 44vw, (min-width: 640px) 67vw, 90vw"
+                    alt={dia.alt}
                     className="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.08]"
                     loading="lazy"
                     onError={(e) => {
@@ -141,7 +143,7 @@ export default function Roteiro() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-4 border-t border-dark-teal/10">
-                    <p className="text-[10px] text-dark-teal/50 uppercase font-bold tracking-[0.25em] mb-1">
+                    <p className="text-[10px] text-dark-teal/65 uppercase font-bold tracking-[0.25em] mb-1">
                       Logística
                     </p>
                     <p className="text-sm text-dark-teal/85">{dia.logistica}</p>

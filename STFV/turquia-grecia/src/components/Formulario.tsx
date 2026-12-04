@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { expedicao } from '../data/expedicao'
 import FormularioLead from './FormularioLead'
+import { urlLeve } from './Imagem'
 
 export default function Formulario() {
   return (
@@ -31,7 +32,7 @@ export default function Formulario() {
           <div className="relative flex items-center justify-center gap-4 md:gap-8 flex-wrap md:flex-nowrap">
             {/* Letreiro com imagem do Hero dentro das letras */}
             <div className="relative inline-block">
-              <h2
+              <div
                 aria-hidden
                 className="absolute inset-0 font-serif font-black leading-[0.85] tracking-[-0.035em] select-none pointer-events-none"
                 style={{
@@ -39,11 +40,11 @@ export default function Formulario() {
                   color: 'transparent',
                 }}
               >
-                <span className="block text-[clamp(3rem,11vw,8.5rem)]">Expedição</span>
+                <span className="block text-[clamp(3rem,11vw,8.5rem)]">Expedição</span>{' '}
                 <span className="block text-[clamp(3rem,11vw,8.5rem)]">
                   {expedicao.nome} {expedicao.ano}
                 </span>
-              </h2>
+              </div>
 
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
@@ -52,7 +53,7 @@ export default function Formulario() {
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                 className="relative font-serif font-black leading-[0.85] tracking-[-0.035em] select-none shine-effect inline-block"
                 style={{
-                  backgroundImage: `url(${expedicao.heroImage})`,
+                  backgroundImage: `url(${urlLeve(expedicao.heroImage)})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   backgroundRepeat: 'no-repeat',
@@ -62,7 +63,7 @@ export default function Formulario() {
                   color: 'transparent',
                 }}
               >
-                <span className="block text-[clamp(3rem,11vw,8.5rem)]">Expedição</span>
+                <span className="block text-[clamp(3rem,11vw,8.5rem)]">Expedição</span>{' '}
                 <span className="block text-[clamp(3rem,11vw,8.5rem)]">
                   {expedicao.nome} {expedicao.ano}
                 </span>
@@ -76,7 +77,8 @@ export default function Formulario() {
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               src={`${import.meta.env.BASE_URL}assets/aviao.webp`}
-              alt="Avião Se Tu For, Eu Vou"
+              alt=""
+              aria-hidden="true"
               className="airplane-float w-36 md:w-52 lg:w-64 xl:w-72 flex-shrink-0 pointer-events-none select-none"
               style={{
                 filter: 'drop-shadow(0 18px 36px rgba(9,40,43,0.25))',
@@ -99,7 +101,6 @@ export default function Formulario() {
             className="mt-4 text-dark-teal/70 text-base md:text-lg max-w-xl mx-auto"
           >
             {expedicao.dataRange}{' '}
-            <span className="text-dark-teal/30 mx-1">·</span> Grupos reduzidos{' '}
             <span className="text-dark-teal/30 mx-1">·</span> Vagas limitadas
           </motion.p>
         </div>

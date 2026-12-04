@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { X, Leaf, Mountain, Snowflake, Sun, Palmtree, Compass } from 'lucide-react'
 import FloatingOrnaments from './FloatingOrnaments'
 import { expedicao, incluso, naoIncluso } from '../data/expedicao'
+import Imagem from './Imagem'
 
 const iconeMap = { Leaf, Mountain, Snowflake, Sun, Palmtree, Compass }
 const IconeExpedicao = iconeMap[expedicao.iconeExpedicao]
@@ -63,8 +64,9 @@ export default function TudoResolvido() {
             transition={{ duration: 0.8 }}
             className="md:col-span-5 relative rounded-[2rem] overflow-hidden min-h-[280px] md:min-h-0 bg-dark-teal shadow-card-lg"
           >
-            <img
+            <Imagem
               src={expedicao.heroImage}
+              sizes="(min-width: 768px) 40vw, 92vw"
               alt=""
               aria-hidden
               loading="lazy"

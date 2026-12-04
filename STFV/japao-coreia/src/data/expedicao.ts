@@ -3,7 +3,7 @@ export const expedicao = {
   // pra decidir a origem do card no Bitrix (api/_bitrix-expedicao.mjs).
   slug: 'japao-coreia',
   // fonte do lead — vai no payload como `fonte`, p/ identificar a origem no CRM.
-  fonte: '[Japão] - Tráfego',
+  fonte: '[Japão e Coreia] - Tráfego',
   // Source ID do Bitrix24 (o servidor decide pelo slug; este é só informativo).
   sourceId: 'UC_5FDRLJ',
   nome: 'Japão e Coreia',

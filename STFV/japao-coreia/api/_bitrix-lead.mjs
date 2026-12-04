@@ -30,7 +30,10 @@ export const EXPEDICOES = {
   egito: { nome: 'Egito', sourceId: 'UC_5H0PAY' },
   islandia: { nome: 'Islândia', sourceId: 'UC_3CZW81' },
   'japao-china': { nome: 'Japão e China', sourceId: 'UC_5FDRLJ' },
-  'japao-coreia': { nome: 'Japão e Coreia', sourceId: 'UC_5FDRLJ' },
+  // Japão e Coreia (04/12/2026): usa a origem "[Japão e Coreia] - Tráfego" assim
+  // que ela existir no Bitrix (achada pelo NOME, ver fonteDoBitrix). Enquanto
+  // não existir, cai na de Japão (UC_5FDRLJ), para o lead nunca se perder.
+  'japao-coreia': { nome: 'Japão e Coreia', sourceId: 'UC_5FDRLJ', sourceNome: ['japão e coreia', 'tráfego'] },
   tailandia: { nome: 'Tailândia', sourceId: '24' },
   italia: { nome: 'Itália', sourceId: '34' },
   'turquia-grecia': { nome: 'Turquia e Grécia', sourceId: 'UC_8B5WEV' },
@@ -103,6 +106,26 @@ function telefoneComNove(e164) {
   return `+55${d}`
 }
 
+/** Origem pelo nome (só para quem tem `sourceNome`). Lista as Origens do
+ *  Bitrix, acha a que contém todas as palavras (sem diferenciar maiúscula nem
+ *  espaço duplo) e guarda o código por 10 min. Qualquer falha → sourceId fixo. */
+const cacheFonte = new Map()
+async function fonteDoBitrix(base, exp) {
+  if (!exp.sourceNome) return exp.sourceId
+  const chave = exp.sourceNome.join('|')
+  const c = cacheFonte.get(chave)
+  if (c && Date.now() - c.em < 600000) return c.id
+  const r = await chamar(base, 'crm.status.list', { filter: { ENTITY_ID: 'SOURCE' } })
+  let id = exp.sourceId
+  if (r.ok && Array.isArray(r.result)) {
+    const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ')
+    const achou = r.result.find((s) => exp.sourceNome.every((p) => norm(s.NAME).includes(p)))
+    if (achou?.STATUS_ID) id = String(achou.STATUS_ID)
+  }
+  cacheFonte.set(chave, { id, em: Date.now() })
+  return id
+}
+
 /** Contato já existe (telefone, depois e-mail)? Reusa, nunca reescreve —
  *  reescrever contato existente já apagou dado bom neste portal. */
 async function contatoExistente(base, telefone, email) {
@@ -154,8 +177,9 @@ function comentario(lead, exp, reaproveitado) {
  * → { ok:true, negocioId, contatoId, repetido? } ou { ok:false, etapa, erro, descricao }
  */
 export async function criarLeadNoBitrix(base, slug, lead) {
-  const exp = EXPEDICOES[slug]
-  if (!exp) return { ok: false, etapa: 'rota', erro: 'slug_sem_fonte', descricao: slug }
+  const expBase = EXPEDICOES[slug]
+  if (!expBase) return { ok: false, etapa: 'rota', erro: 'slug_sem_fonte', descricao: slug }
+  const exp = { ...expBase, sourceId: await fonteDoBitrix(base, expBase) }
 
   const repetido = await negocioDoEnvio(base, lead.lead_id)
   if (repetido) return { ok: true, negocioId: repetido, repetido: true }

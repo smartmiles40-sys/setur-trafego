@@ -63,7 +63,11 @@ export const expedicao = {
     url: 'https://www.instagram.com/setuforeuvouviagens/',
   },
   // Etapa do vídeo no formulário (o player 2028 toca o mp4 da pasta public; ver VslPlayer)
-  vsl: { playerId: 'vsl-player', playerSrc: '' },
+  vsl: {
+    playerId: 'vid-6b13146489d80b58ef37f260',
+    playerSrc:
+      'https://scripts.converteai.net/f972c0cf-928d-4614-95cd-e71e2faac7be/players/6b13146489d80b58ef37f260/v4/player.js',
+  },
   iconeExpedicao: 'Compass' as 'Leaf' | 'Mountain' | 'Snowflake' | 'Sun' | 'Palmtree' | 'Compass',
 }
 

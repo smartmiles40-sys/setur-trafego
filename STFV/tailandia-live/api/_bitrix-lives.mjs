@@ -8,6 +8,8 @@
 //  Env var (Vercel → stfv_tailandia_live): BITRIX_WEBHOOK_URL. Sem ela, este
 //  canal só avisa no log e o lead segue pro n8n/planilha normalmente.
 
+import { garantirFonte } from './_fonte-live.mjs'
+
 const TIMEOUT_MS = 8000
 
 // Lidos do portal em 17/09: funil 33 = "Tecnologia", C33:UC_NRHDYG = "Lives".
@@ -61,7 +63,11 @@ async function contatoExistente(base, lead) {
 }
 
 export async function registrarNaColunaLives(base, lead) {
-  const fonte = FONTE_CADASTRADA[lead.source_id] || lead.source_id || 'WEB'
+  // Tradução PRIMEIRO (os dois códigos antigos que têm outro nome no portal),
+  // depois a garantia: assim um LIVE_* novo se cadastra sozinho em vez de o card
+  // nascer sem origem. Ver _fonte-live.mjs.
+  const traduzido = FONTE_CADASTRADA[lead.source_id] || lead.source_id || 'WEB'
+  const fonte = await garantirFonte(chamar, base, traduzido, lead.fonte)
   const nome = String(lead.nome || '').trim()
 
   const contatoId = await contatoExistente(base, lead)

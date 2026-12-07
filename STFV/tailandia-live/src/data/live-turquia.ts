@@ -29,15 +29,18 @@ export const liveTurquia: ConfigLive = {
   // Como o lead aparece no Bitrix. `fonte` é o nome que se lê no card;
   // `sourceId` é o STATUS_ID que o Bitrix aceita no SOURCE_ID do negócio.
   //
-  // ⚠️ CONFERIR NO BITRIX antes de subir: STATUS_ID inexistente NÃO dá erro —
-  // o negócio nasce sem origem e some no meio de "Site", e aí não dá para
-  // medir o custo por lead desta live. O padrão do portal é LIVE_<DESTINO>.
+  // ✅ Resolvido, não precisa conferir à mão (07/12/2026). Este código NÃO vai
+  // cru para o Bitrix: `registrarNaColunaLives` (api/_bitrix-lives.mjs) traduz
+  // LIVE_TURQUIA → LIVE_TURQUIA_GRECIA pelo mapa FONTE_CADASTRADA — a origem
+  // cadastrada no portal, a mesma que o formulário de pós-live do stfv-forms
+  // usa. E desde 04/12 `garantirFonte` (api/_fonte-live.mjs) ainda confere em
+  // crm.status.list e cadastra no primeiro lead se faltar.
   //
   // Não confundir com a LP de tráfego da expedição, que usa outra origem: são
   // origens diferentes de propósito (quem veio do anúncio da expedição × quem
   // veio da live).
   fonte: '[Turquia & Grécia] - Live',
-  sourceId: 'LIVE_TURQUIA', // PREENCHER/CONFERIR no Bitrix
+  sourceId: 'LIVE_TURQUIA', // traduzido para LIVE_TURQUIA_GRECIA no _bitrix-lives.mjs
 
   // ---- A expedição que a live apresenta ------------------------------------
   expedicao: {
@@ -82,7 +85,8 @@ export const liveTurquia: ConfigLive = {
     // 🔁 Remarcada em 21/09/2026 para domingo, 27 de setembro de 2026, 20h00 (sala nova).
     // 🚀 19/11/2026: super live de LANÇAMENTO da turma 2028 — quarta, 25/11/2026, 20h
     // (inicialmente marcada para terça 24/11; corrigida para quarta 25/11 no mesmo dia)
-    inicioISO: '2026-11-25T20:00:00-03:00',
+    // 🔁 07/12/2026: nova live de lançamento da turma 2028 — quinta, 10/12/2026, 20h.
+    inicioISO: '2026-12-10T20:00:00-03:00',
     duracaoMinutos: 60,
 
     // ✅ Sala do Google Meet DESTA live (Bruno, 04/09/2026). Vazio = o convite
@@ -93,7 +97,7 @@ export const liveTurquia: ConfigLive = {
     //
     // ⚠️ O mesmo link precisa entrar no mapa `LIVES` de public/entrar.html
     // (a porta da sala). Trocou aqui, troque lá.
-    meetUrl: 'https://meet.google.com/rxo-tjru-ary', // sala da live de 25/11 (19/11/2026)
+    meetUrl: 'https://meet.google.com/rjx-dvoo-xux', // sala da live de 10/12 — "Sala de Embarque" (07/12/2026)
 
     // Vai na descrição do convite do Google Agenda / .ics
     descricao:
@@ -141,7 +145,7 @@ export const liveTurquia: ConfigLive = {
    * cola no "compartilhar" — o que identifica o grupo é só o código.
    */
   comunidade: {
-    url: 'https://chat.whatsapp.com/Lpaxzmtut4lETAEKw06QDl', // grupo novo do lançamento 2028 (19/11/2026)
+    url: 'https://chat.whatsapp.com/ImHV0Fqy10gHkQGutojCNK', // grupo da live de 10/12 — destino das campanhas (07/12/2026)
     nome: 'Live - Turquia & Grécia 2028',
     descricao:
       'É por lá que o link da live é enviado, com os avisos, os bastidores da expedição e o aviso de abertura das vagas.',

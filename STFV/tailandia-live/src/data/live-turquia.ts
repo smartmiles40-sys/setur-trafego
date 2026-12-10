@@ -86,7 +86,8 @@ export const liveTurquia: ConfigLive = {
     // 🚀 19/11/2026: super live de LANÇAMENTO da turma 2028 — quarta, 25/11/2026, 20h
     // (inicialmente marcada para terça 24/11; corrigida para quarta 25/11 no mesmo dia)
     // 🔁 07/12/2026: nova live de lançamento da turma 2028 — quinta, 10/12/2026, 20h.
-    inicioISO: '2026-12-10T20:00:00-03:00',
+    // 🔁 10/12/2026: remarcada para terça, 15/12/2026, 20h (Arthur).
+    inicioISO: '2026-12-15T20:00:00-03:00',
     duracaoMinutos: 60,
 
     // ✅ Sala do Google Meet DESTA live (Bruno, 04/09/2026). Vazio = o convite

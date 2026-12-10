@@ -56,6 +56,42 @@ STFV no CRM e o relatório quebra.
   visível (se montar escondido, o VTurb inicializa 0×0 e o vídeo não aparece).
 - `index.html`: `preconnect`/`dns-prefetch` do ConverteAI (acelera o 1º frame do vídeo).
 
+## `tailandia-vietna` — sem preço e sem vídeo (10/12/2026)
+
+Expedição **Tailândia, Praias e Vietnã — Carnaval 2028** (24/02 a 11/03/2028,
+17 dias, Bangkok → Krabi → Phi Phi → Ho Chi Minh → Hoi An → Hanói → Halong Bay).
+Nasceu para **uso interno**: `index.html` com `noindex, nofollow`, fora da home e
+fora do sitemap — só quem tem o link entra. Tirar o `noindex` quando a expedição
+for anunciada.
+
+Duas coisas ainda não existem, e a LP trata as duas pelo DADO, sem número
+inventado:
+
+- `faixaInvestimento: null` → a seção Opções mostra "Em definição" e a pergunta
+  de investimento do formulário sai **sem valor**. Os slugs das respostas
+  (`sim` / `parcelamento` / `nao`) são os mesmos, então Lead Score e GTM não
+  mudam. Quando o valor chegar: trocar por `{ min, max }` em `expedicao.ts` e
+  pronto — a frase padrão volta sozinha.
+- `vsl: null` → o `VslPlayer` não renderiza nada e o formulário **pula a etapa
+  2**: o fluxo é 1 → 3 (as perguntas continuam na etapa 3, para não mexer no
+  contrato do GTM). Quando o vídeo existir: preencher
+  `vsl: { playerId, playerSrc }` e a etapa do vídeo volta com o timer de 1 min.
+
+Outros pontos dela:
+
+- **Dois países** → usa `roteiroEtapas` + `Bandeira` (Tailândia e Vietnã em SVG,
+  porque emoji de bandeira não aparece no Windows), igual à `japao-coreia`.
+- **Fotos do Wikimedia Commons** (CC0/CC-BY/CC-BY-SA): o crédito de cada uma vive
+  em `src/data/creditos-fotos.ts` e aparece no rodapé. Não trocar foto sem trocar
+  o crédito.
+- **Bitrix**: slug `tailandia-vietna` em `api/_bitrix-lead.mjs`. Até a operação
+  criar a origem "[Tailândia e Vietnã] - Tráfego", o card nasce na origem de
+  tráfego da Tailândia (24) e o servidor troca sozinho quando ela existir.
+- **Clarity**: esta LP ainda não tem projeto próprio — o script está comentado no
+  `index.html`, com o lugar de colar o id.
+- A **página do site** equivalente é `setur-unificado/expedicoes/tailandia-vietna-2028`
+  (mesmo conteúdo, `base: '/tailandia-vietna-2028/'`, origem orgânica).
+
 ## `tailandia-live` — NÃO é uma LP de expedição
 
 A pasta `tailandia-live/` é uma **isca de campanha** para a live no Google Meet

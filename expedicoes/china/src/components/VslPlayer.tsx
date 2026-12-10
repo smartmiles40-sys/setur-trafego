@@ -44,7 +44,17 @@ function VslPlayer() {
           todo o trecho de Japão (data, valor e os 2min de roteiro de Tóquio,
           Osaka, Hiroshima e Kyoto) foi removido; a data e o valor da China
           entraram como cartela; o bloco final, que já era China, foi mantido.
-          Mesmo padrão das outras LPs: assets/<destino>/vsl-<destino>.mp4. */}
+          Mesmo padrão das outras LPs: assets/<destino>/vsl-<destino>.mp4.
+
+          10/12/2026 (v2, 1min47): saiu "Já na China," aos 1:01. Só a palavra
+          "Já" não dava: as legendas são queimadas na imagem, e a tela seguiria
+          escrita "JÁ NA CHINA," com a narração dizendo "Na China". No mesmo
+          ponto ainda tinham sobrado ~0,35s de uma cena japonesa com a legenda
+          "JAPONESA." queimada — o corte de 61,50s a 62,77s resolve os dois.
+          Os 10s de cartela (data e investimento) deixaram de ser mudos: a cama
+          é o próprio fundo sonoro da VSL (trecho do fecho, em laço palíndromo),
+          a -24 dBFS, entrando e saindo em fade. Trilha gerada por código é
+          reprovada pelo time — por isso o som veio do próprio vídeo. */}
       <video
         ref={ref}
         id="vsl-player"

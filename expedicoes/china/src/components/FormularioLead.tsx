@@ -657,7 +657,7 @@ export default function FormularioLead({ versao = 'v4' }: { versao?: string } = 
             Voltar
           </button>
           <button type="submit" id="btn-submit" className="btn-primary sm:flex-1" disabled={enviando}>
-            {enviando ? 'Enviando…' : 'Quero garantir minha vaga'}
+            {enviando ? 'Enviando…' : 'Confirmar minha reserva no WhatsApp'}
           </button>
         </div>
       </div>

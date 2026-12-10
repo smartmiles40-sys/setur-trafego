@@ -450,7 +450,12 @@
           // 19/11/2026: super live de lançamento da turma 2028 (quarta 25/11, 20h).
           // 07/12/2026: remarcada para quinta 10/12, 20h — sala nova ("Sala de Embarque").
           sala: 'https://meet.google.com/rjx-dvoo-xux',
-          inicio: '2026-12-10T20:00:00-03:00',
+          // 10/12/2026: remarcada para TERCA 15/12, 20h (Arthur). Mesma sala.
+          //   ATENCAO: esta data e a `inicioISO` de src/data/live-turquia.ts
+          //   andam JUNTAS. Em 10/12 a LP foi pra 15/12 e esta ficou em 10/12:
+          //   as 21h30 daquele dia a porta passou a dizer "Live encerrada"
+          //   para uma live que ainda nao tinha acontecido. Trocou la, troque aqui.
+          inicio: '2026-12-15T20:00:00-03:00',
           nome: 'Turquia & Grécia 2028',
           compl: '',
           fundo: '/assets/turquia-grecia/hero.jpg'

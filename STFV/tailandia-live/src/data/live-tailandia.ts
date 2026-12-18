@@ -40,6 +40,8 @@ const SESSOES_TAILANDIA = [
   { inicioISO: '2026-12-13T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1312/' },
   { inicioISO: '2026-12-15T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1512/' },
   { inicioISO: '2026-12-17T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1712/' },
+  // 18/12/2026: live extra HOJE 15:30 no Google Meet.
+  { inicioISO: '2026-12-18T15:30:00-03:00', meetUrl: 'https://meet.google.com/uws-tbgd-fbv' },
   { inicioISO: '2026-12-19T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia1912/' },
   { inicioISO: '2026-12-21T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia2112/' },
   { inicioISO: '2026-12-23T20:00:00-03:00', meetUrl: 'https://stfvlivejapaoechina.applive.com.br/tailandia2312/' },

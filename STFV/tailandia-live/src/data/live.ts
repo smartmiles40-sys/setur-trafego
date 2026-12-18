@@ -13,6 +13,7 @@
  *    live.setuforeuvouviagens.com.br/islandia          → Islândia
  *    live.setuforeuvouviagens.com.br/egito             → Egito
  *    live.setuforeuvouviagens.com.br/china             → China
+ *    live.setuforeuvouviagens.com.br/japao-coreia      → Japão e Coreia 2028
  *    live.setuforeuvouviagens.com.br/pacote-japao      → Pacote Japão Essencial
  *    live.setuforeuvouviagens.com.br/pacote-peru       → Pacote Peru Clássico
  *
@@ -50,6 +51,7 @@ import { liveTurquia } from './live-turquia'
 import { liveIslandia } from './live-islandia'
 import { liveEgito } from './live-egito'
 import { liveChina } from './live-china'
+import { liveJapaoCoreia } from './live-japao-coreia'
 import { livePacoteJapao } from './live-pacote-japao'
 import { livePacotePeru } from './live-pacote-peru'
 import type { ConfigLive } from './live-japao'
@@ -71,6 +73,7 @@ const POR_CAMINHO: Record<string, ConfigLive> = {
   islandia: liveIslandia,
   egito: liveEgito,
   china: liveChina,
+  'japao-coreia': liveJapaoCoreia,
   'pacote-japao': livePacoteJapao,
   'pacote-peru': livePacotePeru,
 }

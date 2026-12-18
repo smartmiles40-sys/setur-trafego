@@ -26,6 +26,7 @@ import { roteiroTurquia, copyRoteiroTurquia } from './roteiro-turquia'
 import { roteiroIslandia, copyRoteiroIslandia } from './roteiro-islandia'
 import { roteiroEgito, copyRoteiroEgito } from './roteiro-egito'
 import { roteiroChina, copyRoteiroChina } from './roteiro-china'
+import { roteiroJapaoCoreia, copyRoteiroJapaoCoreia } from './roteiro-japao-coreia'
 import { roteiroPacoteJapao, copyRoteiroPacoteJapao } from './roteiro-pacote-japao'
 import { roteiroPacotePeru, copyRoteiroPacotePeru } from './roteiro-pacote-peru'
 
@@ -39,6 +40,7 @@ const POR_SLUG = {
   'islandia-live': { roteiro: roteiroIslandia, copy: copyRoteiroIslandia },
   'egito-live': { roteiro: roteiroEgito, copy: copyRoteiroEgito },
   'china-live': { roteiro: roteiroChina, copy: copyRoteiroChina },
+  'japao-coreia-live': { roteiro: roteiroJapaoCoreia, copy: copyRoteiroJapaoCoreia },
   'pacote-japao-live': { roteiro: roteiroPacoteJapao, copy: copyRoteiroPacoteJapao },
   'pacote-peru-live': { roteiro: roteiroPacotePeru, copy: copyRoteiroPacotePeru },
 }

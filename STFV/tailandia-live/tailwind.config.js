@@ -11,6 +11,7 @@ export default {
     './islandia.html',
     './egito.html',
     './china.html',
+    './japao-coreia.html',
     './pacote-japao.html',
     './pacote-peru.html',
     './src/**/*.{js,ts,jsx,tsx}',

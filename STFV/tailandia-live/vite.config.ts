@@ -77,6 +77,7 @@ export default defineConfig(({ mode }) => {
          *   islandia.html           → /islandia           → Islândia
          *   egito.html              → /egito              → Egito
  *   china.html              → /china              → China
+ *   japao-coreia.html       → /japao-coreia       → Japão e Coreia 2028
  *   pacote-japao.html       → /pacote-japao       → Pacote Japão Essencial
  *   pacote-peru.html        → /pacote-peru        → Pacote Peru Clássico
          *
@@ -99,6 +100,7 @@ export default defineConfig(({ mode }) => {
           islandia: fileURLToPath(new URL('./islandia.html', import.meta.url)),
           egito: fileURLToPath(new URL('./egito.html', import.meta.url)),
           china: fileURLToPath(new URL('./china.html', import.meta.url)),
+          'japao-coreia': fileURLToPath(new URL('./japao-coreia.html', import.meta.url)),
           'pacote-japao': fileURLToPath(new URL('./pacote-japao.html', import.meta.url)),
           'pacote-peru': fileURLToPath(new URL('./pacote-peru.html', import.meta.url)),
         },

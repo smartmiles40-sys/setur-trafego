@@ -99,7 +99,7 @@ export const liveJapaoCoreia: ConfigLive = {
    * vai no `PADRAO_POR_LIVE` de public/obrigado.html.
    */
   comunidade: {
-    url: '',
+    url: 'https://chat.whatsapp.com/LmjMNvfLMDiEvqkkkINw1h',
     nome: 'Live - Japão e Coreia 2028',
     descricao:
       'É por lá que o link da live é enviado, com os avisos, os bastidores da expedição e o aviso de abertura das vagas.',

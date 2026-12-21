@@ -11,10 +11,11 @@
  *  A PÁGINA É A MESMA de todas as outras (`src/App.tsx`). O que é deste
  *  destino e mora fora daqui é o roteiro, em `roteiro-japao-coreia.ts`.
  *
- *  ⚠️ PREENCHER antes de rodar tráfego: a sala da live (`meetUrl`, aqui E no
- *     mapa LIVES de public/entrar.html) e o grupo do WhatsApp (`comunidade.url`,
- *     aqui E no PADRAO_POR_LIVE de public/obrigado.html). Vazios, a página
- *     captura normalmente: só não redireciona para o grupo.
+ *  ✅ Preenchidos (21/12/2026): a sala da live (`meetUrl`, aqui E no mapa LIVES
+ *     de public/entrar.html) e o grupo do WhatsApp (`comunidade.url`, aqui E no
+ *     PADRAO_POR_LIVE de public/obrigado.html). São sempre DOIS lugares cada um:
+ *     trocar só um não dá erro — a pessoa entra numa sala e o convite aponta
+ *     para outra.
  * ============================================================================
  */
 
@@ -61,9 +62,9 @@ export const liveJapaoCoreia: ConfigLive = {
     inicioISO: '2026-12-21T18:00:00-03:00',
     duracaoMinutos: 60,
 
-    // ⚠️ PREENCHER: sala desta live (Meet ou AppLive). O mesmo link vai no
-    // mapa `LIVES` de public/entrar.html. Não reaproveitar sala de outra live.
-    meetUrl: '',
+    // Sala desta live (Meet). O mesmo link vai no mapa `LIVES` de
+    // public/entrar.html — são dois lugares e precisam continuar iguais.
+    meetUrl: 'https://meet.google.com/ggy-fxsi-bhw',
 
     descricao:
       'Encontro ao vivo com a equipe da Se Tu For, Eu Vou para apresentar a Expedição Japão e Coreia 2028: o roteiro de Seul a Tóquio na época das cerejeiras, passando por Osaka, Kyoto e o Monte Fuji, valores, como funciona o acompanhamento da agência e as vagas disponíveis. Traga suas perguntas.',
